@@ -13,8 +13,7 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="preload" href="assets/fonts/PlayfairDisplay_500Medium.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <!-- Listen link (growth item 7). DRAFT — not live until Adrian approves AND the
-       share-link migration + `share` Edge Function are live. No og:image / no
+  <!-- Listen link (growth item 7) and printed-book page codes (print item 4). No og:image / no
        canonical on purpose: a private link should not unfurl the family's title.
        The token stays in the URL query; it is sent only to the share function. -->
 </head>
@@ -35,6 +34,12 @@
         <p class="join-code-note" id="listenEnds" hidden></p>
       </div>
 
+      <section class="listen-own" id="listenOwn" aria-labelledby="listenOwnTitle" hidden>
+        <h2 id="listenOwnTitle">Keep your family’s voices too.</h2>
+        <p>StrongKin is a private place for your own family. Starting one won’t add you to the family that sent this.</p>
+        <a class="btn" href="index.html">Get StrongKin</a>
+      </section>
+
       <p class="join-foot"><a href="index.html">What is StrongKin?</a></p>
     </div>
   </main>
@@ -51,12 +56,43 @@
       var ends = document.getElementById('listenEnds');
       var title = document.getElementById('listenTitle');
       var from = document.getElementById('listenFrom');
+      var own = document.getElementById('listenOwn');
+      var tracks = [];
+      var current = 0;
 
       function gone() {
+        tracks = [];
+        if (own) own.hidden = true;
         if (title) title.textContent = 'This link has ended.';
         if (state) state.textContent = 'Ask the person who sent it for a new one.';
       }
-      if (!/^[0-9a-f]{32}$/.test(token)) { gone(); return; }
+      // 32 hex = one message link; 64 hex = a page code from a printed book.
+      if (!/^([0-9a-f]{32}|[0-9a-f]{64})$/.test(token)) { gone(); return; }
+
+      function showTrack(i, autoplay) {
+        var t = tracks[i];
+        if (!t || !audio) return;
+        current = i;
+        audio.src = t.audioUrl;
+        audio.hidden = false;
+        if (from) {
+          var who = t.from ? 'From ' + t.from : '';
+          if (tracks.length > 1) who = (who ? who + ' · ' : '') + (i + 1) + ' of ' + tracks.length;
+          from.textContent = who;
+          from.hidden = !who;
+        }
+        if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+      }
+
+      // The "start your own" card shows only after the message (every voice on a
+      // book page) has played to the end. Never on an ended or invalid link.
+      if (audio) {
+        audio.addEventListener('ended', function () {
+          if (!tracks.length) return;
+          if (current + 1 < tracks.length) { showTrack(current + 1, true); return; }
+          if (own) own.hidden = false;
+        });
+      }
 
       fetch(FN + '?t=' + encodeURIComponent(token), { method: 'GET', cache: 'no-store', referrerPolicy: 'no-referrer' })
         .then(function (res) {
@@ -68,8 +104,10 @@
           if (!data) return;
           if (!data.audioUrl) { gone(); return; }
           if (title && data.title) title.textContent = data.title;
-          if (from && data.from) { from.textContent = 'From ' + data.from; from.hidden = false; }
-          if (audio) { audio.src = data.audioUrl; audio.hidden = false; }
+          tracks = (Array.isArray(data.tracks) && data.tracks.length ? data.tracks : [data])
+            .filter(function (t) { return t && typeof t.audioUrl === 'string' && /^https:\/\//.test(t.audioUrl); });
+          if (!tracks.length) { gone(); return; }
+          showTrack(0, false);
           if (state) state.hidden = true;
           if (ends && data.linkExpiresAt) {
             var d = new Date(data.linkExpiresAt);
