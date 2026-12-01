@@ -381,3 +381,7 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 .listen-card{text-align:center}
 .listen-card audio{width:100%;margin:.4rem 0 0}
 .listen-card audio[hidden],.listen-page [hidden]{display:none}
+.listen-own{margin:1.6rem 0 0;padding:1.25rem 1.3rem;border-radius:18px;background:#F3EADF;border:1px solid rgba(74,52,32,.16);text-align:left}
+.listen-own h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;margin:0 0 .35rem;color:#1A120C}
+.listen-own p{margin:0 0 1rem;color:#6B4E32;font-size:.95rem;line-height:1.45}
+.listen-own .btn{font-size:1rem}
