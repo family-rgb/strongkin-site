@@ -377,3 +377,7 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 .features-cta{margin:40px auto 0;max-width:34em;text-align:center}
 .features-cta .waitlist{margin:0 auto}
 .features-cta .waitlist-row{justify-content:center}
+/* Listen link page (growth item 7) — reuses the join card. */
+.listen-card{text-align:center}
+.listen-card audio{width:100%;margin:.4rem 0 0}
+.listen-card audio[hidden],.listen-page [hidden]{display:none}

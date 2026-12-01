@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StrongKin — A voice message</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FFF8F0">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-rr-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-rr-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-rr-192.png?v=3">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="assets/fonts/PlayfairDisplay_500Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <!-- Listen link (growth item 7). DRAFT — not live until Adrian approves AND the
+       share-link migration + `share` Edge Function are live. No og:image / no
+       canonical on purpose: a private link should not unfurl the family's title.
+       The token stays in the URL query; it is sent only to the share function. -->
+</head>
+<body class="join-page listen-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="34" height="34">StrongKin</a>
+  <nav class="links" aria-label="Main"><a class="opt" href="index.html#features">Features</a><a class="opt" href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="support.html">Support</a></nav></div></header>
+
+  <main id="main" class="join-main">
+    <div class="wrap join-wrap">
+      <p class="eyebrow">A voice message</p>
+      <h1 id="listenTitle">For you.</h1>
+      <p class="join-lead" id="listenFrom" hidden></p>
+
+      <div class="join-code-card listen-card" id="listenCard" aria-live="polite">
+        <p class="join-code-note" id="listenState">Loading…</p>
+        <audio id="listenAudio" controls preload="none" controlsList="nodownload" hidden></audio>
+        <p class="join-code-note" id="listenEnds" hidden></p>
+      </div>
+
+      <p class="join-foot"><a href="index.html">What is StrongKin?</a></p>
+    </div>
+  </main>
+
+  <footer><div class="wrap"><div><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="34" height="34">StrongKin</a><p style="margin:.6em 0 0"><em style="color:#E8C878">A little closer, every day.</em></p></div>
+  <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav><p style="margin:0">&copy; 2026 StrongKin. All rights reserved.</p></div></footer>
+  <script src="assets/site.js" defer></script>
+  <script>
+    (function () {
+      var FN = 'https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/share';
+      var token = (new URLSearchParams(window.location.search).get('t') || '').trim().toLowerCase();
+      var state = document.getElementById('listenState');
+      var audio = document.getElementById('listenAudio');
+      var ends = document.getElementById('listenEnds');
+      var title = document.getElementById('listenTitle');
+      var from = document.getElementById('listenFrom');
+
+      function gone() {
+        if (title) title.textContent = 'This link has ended.';
+        if (state) state.textContent = 'Ask the person who sent it for a new one.';
+      }
+      if (!/^[0-9a-f]{32}$/.test(token)) { gone(); return; }
+
+      fetch(FN + '?t=' + encodeURIComponent(token), { method: 'GET', cache: 'no-store', referrerPolicy: 'no-referrer' })
+        .then(function (res) {
+          if (res.status === 404) { gone(); return null; }
+          if (!res.ok) throw new Error('unavailable');
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data) return;
+          if (!data.audioUrl) { gone(); return; }
+          if (title && data.title) title.textContent = data.title;
+          if (from && data.from) { from.textContent = 'From ' + data.from; from.hidden = false; }
+          if (audio) { audio.src = data.audioUrl; audio.hidden = false; }
+          if (state) state.hidden = true;
+          if (ends && data.linkExpiresAt) {
+            var d = new Date(data.linkExpiresAt);
+            if (!isNaN(d.getTime())) {
+              ends.textContent = 'This link ends ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '.';
+              ends.hidden = false;
+            }
+          }
+        })
+        .catch(function () {
+          if (state) state.textContent = 'Couldn’t load the message. Try again in a moment.';
+        });
+    })();
+  </script>
+</body>
+</html>
