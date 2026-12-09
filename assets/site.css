@@ -414,3 +414,19 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 @media(min-width:1100px){#features .grid{grid-template-columns:repeat(4,1fr)}}
 
 .fb-more{position:relative;z-index:3;text-align:center;padding:10px 16px 0;font:600 15px/20px "DM Sans";color:#9A7B3C}
+
+/* 2026-12-09 — all four showcase phones scroll like Messages (same skscroll keyframes, 14s).
+   Home and Family scroll a wrapper that holds the whole page (photo included), so the status bar and tab bar stay fixed. */
+.home .h-page,.fam.fb .fb-scroll{position:absolute;top:0;left:0;width:393px;animation:skscroll 14s ease-in-out infinite}
+.home .h-page{height:852px}
+.fam.fb .fb-scroll{bottom:0}
+.fam.fb .fb-scroll .fb-page{overflow:visible}
+.home .h-sbspace{position:relative;height:54px}
+.phones .app.home>.sb{position:absolute;left:0;right:0;top:0}
+.h-ask{position:absolute;left:16px;right:16px;top:866px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 2px}
+.h-ask>span:first-child{font:700 24px/30px "Playfair Display";letter-spacing:-.4px;color:#1A120C}
+.h-ask-chev{font:500 18px "DM Sans";color:#6B4E32;margin-top:-1px}
+.j-foot{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:4px;font:500 13px/18px "DM Sans";color:rgba(74,56,40,.88)}
+.phones figure:nth-child(2) .msg-pg{animation-delay:1.6s}
+.phones figure:nth-child(3) .fb-scroll{animation-delay:3.2s}
+@media (prefers-reduced-motion:reduce){.home .h-page,.fam.fb .fb-scroll{animation:none}}
