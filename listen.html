@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="preload" href="assets/fonts/PlayfairDisplay_500Medium.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <!-- Listen link (growth item 7) and printed-book page codes (print item 4). No og:image / no
+  <!-- Listen link (growth item 7) and page codes (item 4). No og:image / no
        canonical on purpose: a private link should not unfurl the family's title.
        The token stays in the URL query; it is sent only to the share function. -->
 </head>
@@ -66,7 +66,7 @@
         if (title) title.textContent = 'This link has ended.';
         if (state) state.textContent = 'Ask the person who sent it for a new one.';
       }
-      // 32 hex = one message link; 64 hex = a page code from a printed book.
+      // 32 hex = one message link; 64 hex = a page code.
       if (!/^([0-9a-f]{32}|[0-9a-f]{64})$/.test(token)) { gone(); return; }
 
       function showTrack(i, autoplay) {
@@ -85,7 +85,7 @@
       }
 
       // The "start your own" card shows only after the message (every voice on a
-      // book page) has played to the end. Never on an ended or invalid link.
+      // page) has played to the end. Never on an ended or invalid link.
       if (audio) {
         audio.addEventListener('ended', function () {
           if (!tracks.length) return;
