@@ -1,0 +1,28 @@
+# Image sources
+
+These are illustrations of families. None of them are photos of real customers or real people.
+They must not be presented as testimonials.
+
+## Family photo grid (homepage, "Made for every generation") and the "Stories in their own voices" card
+
+| Files (assets/img) | Source | Notes |
+|---|---|---|
+| family-mother-son-*.webp | StrongKin app asset `assets/brand/scenes/onboarding-welcome-1.jpg` (the app's Welcome screen) | Colour-graded slightly warmer. |
+| family-abuela-granddaughter-*.webp | AI-generated, 2026-12-09, Grok Bot image generation (GenerateImage), reference: app Welcome photo 3 | Prompt below (1) |
+| family-grandmother-grandchildren-*.webp | AI-generated, 2026-12-09, same tool, reference: app `couch-trio-laugh.png` | Prompt (2) |
+| family-grandfather-granddaughter-*.webp | AI-generated, 2026-12-09, same tool, reference: app Welcome photo 2 | Prompt (3). Warmed and darkened to match the app's lamp-lit grade (see Processing) |
+| family-grandfather-grandson-*.webp | AI-generated, 2026-12-09, same tool. A first version had a phone with stray buttons; this is the regenerated edit | Prompts (4) then (4b). Lightly graded |
+| family-parents-toddler-*.webp | AI-generated, 2026-12-09, same tool, reference: app Welcome photo 5 | Prompt (5) |
+
+Each image is exported at 600x800 and 300x400 (WebP, quality 78, 3:4), the displayed size at 2x and 1x.
+
+### Prompts (all aspect 3:4; every prompt ended "No text, no logos.")
+1. Photo matching the reference style (warm natural window light, cream knit sweaters, cozy home, photoreal, soft golden tones): a Hispanic grandmother with silver-streaked dark hair and her granddaughter about 6, sitting close on a sofa, sharing one smartphone and both smiling as they listen to a voice message together. Intimate medium shot, shallow depth of field.
+2. Same style line: an elderly Black grandmother with short gray natural hair and reading glasses on a chain, hugging two grandchildren (a boy about 9 and a girl about 5) on a sofa as they all smile listening to a voice message on a smartphone.
+3. Same style line: an East Asian grandfather with gray hair and his granddaughter about 6 with a bob haircut, both smiling and listening together to a voice message on a smartphone at a wooden kitchen table with two mugs of tea.
+4. Same style line: a Caucasian white grandfather in his late 60s with light skin, thinning gray hair and a short white beard, with blue eyes, sitting with his white grandson about 7 with sandy light-brown hair, both smiling warmly and listening to a voice message on a smartphone held between them, on a cream sofa near a window.
+4b. Edit of 4: keep the same people, sofa, framing and light, but show the phone with its screen turned toward them so the camera sees only the plain smooth dark back with a single small camera module, no buttons, icons or text; warm golden lamp-lit evening mood, slightly darker and warmer.
+5. Same style line: a mixed-race family of three, a Black father and a Hispanic mother laughing with their toddler daughter between them, all three looking at a smartphone together and smiling, sitting on a cream sofa.
+
+### Processing
+Colour grade (Python/Pillow, no new dependency in the site): exposure and warmth adjusted so average brightness sits near the app's Welcome photos (about 100-110 of 255) with a soft edge vignette. Applied to the Asian and white grandfather photos most; the others got only a light vignette (and the existing mother-and-son photo a slight warm shift).
