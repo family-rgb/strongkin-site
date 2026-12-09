@@ -68,3 +68,14 @@ Adrian pointed out that the two main kids were holding the phone to their ear, l
 | Replaced and unused | | welcome-hero.webp, listening.webp, maya-home.webp, fam-tile-stories.webp, fam-tile-albums.webp, wfm-dinner2.webp (also wfm-dinner.webp, which was already unused). |
 
 Processing for the three new kid photos and the social card: slight reduction of the orange cast (about 12%), a touch less saturation, light grain, and brightness matched to the old images. They stay deliberately low-key and lamp-lit so they match the app's dark Home screen. Hands and phones were checked zoomed in. Export: WebP quality 78 at the old file sizes; og.jpg is JPEG quality 84.
+
+## Maya portrait for the app previews (2026-12-09)
+
+Adrian pointed out that the Home screen in the app shows the photo the parent set for the person, like a profile picture. So the app previews on the site should show a portrait of Maya, not the scene of her looking at her phone.
+
+| File (assets/img) | Used for | Source |
+|---|---|---|
+| maya-portrait.webp (550x824) | All 9 Maya spots inside the app previews: the Home screen photo (hero's small phone and the showcase Home phone), the "Maya • 9" chips (Home and Messages), the 3 Messages inbox rows, and the Family tab birthday card | GenerateImage edit of `maya-home-v2.webp`. Same girl, face, age, curly hair, dark sweater, earrings and lamp-lit living room. The phone and hands are removed, and she looks toward the camera with a warm smile, like a favorite family photo. |
+| No longer used in the page, kept in the repo | | maya-home-v2.webp (the Maya-looking-at-her-phone scene). `listening-v2.webp` (the "What is StrongKin" photo, not inside a phone mockup) and `welcome-hero-v2.webp` (hero) are unchanged. |
+
+Processing: same realism treatment as the kid photos above (orange cast reduced to match `maya-home-v2.webp`, light grain). Then the picture was moved up by 50 source pixels (the top 50 px were cropped and 50 px of the dark sweater were extended at the bottom) so her chin sits above "Good evening, Adrian" in the Home phone. Export: WebP quality 78, method 6.
