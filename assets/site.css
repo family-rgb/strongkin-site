@@ -412,3 +412,5 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 
 /* Features: 8 combined cards, 4 per row on desktop (2026-12-09) */
 @media(min-width:1100px){#features .grid{grid-template-columns:repeat(4,1fr)}}
+
+.fb-more{position:relative;z-index:3;text-align:center;padding:10px 16px 0;font:600 15px/20px "DM Sans";color:#9A7B3C}
