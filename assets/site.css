@@ -414,3 +414,49 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 @media(min-width:1100px){#features .grid{grid-template-columns:repeat(4,1fr)}}
 
 .fb-more{position:relative;z-index:3;text-align:center;padding:10px 16px 0;font:600 15px/20px "DM Sans";color:#9A7B3C}
+
+/* 2026-12-09 — all four showcase phones scroll like Messages (same skscroll keyframes, 14s).
+   Home and Family scroll a wrapper that holds the whole page (photo included), so the status bar and tab bar stay fixed. */
+.home .h-page,.fam.fb .fb-scroll{position:absolute;top:0;left:0;width:393px;animation:skscroll 14s ease-in-out infinite}
+.home .h-page{height:852px}
+.fam.fb .fb-scroll{bottom:0}
+.fam.fb .fb-scroll .fb-page{overflow:visible}
+.home .h-sbspace{position:relative;height:54px}
+.phones .app.home>.sb{position:absolute;left:0;right:0;top:0}
+.h-ask{position:absolute;left:16px;right:16px;top:760px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 2px}
+.h-ask>span:first-child{font:700 24px/30px "Playfair Display";letter-spacing:-.4px;color:#1A120C}
+.h-ask-chev{font:500 18px "DM Sans";color:#6B4E32;margin-top:-1px}
+.j-foot{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:4px;font:500 13px/18px "DM Sans";color:rgba(74,56,40,.88)}
+.phones figure:nth-child(2) .msg-pg{animation-delay:1.6s}
+.phones figure:nth-child(3) .fb-scroll{animation-delay:3.2s}
+@media (prefers-reduced-motion:reduce){.home .h-page,.fam.fb .fb-scroll{animation:none}}
+
+/* 2026-12-09 — Messages showcase phone matches the current app (main d986347): filter chips, "Recent" rows
+   (44px photo, brown 44px play circle, ⋯) and "Collections" book-style covers. Old Messages row/filter rules above are no longer used by the markup. */
+.mf-chips{display:flex;gap:8px;padding:14px 16px 0}
+.mf-chip{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid rgba(74,52,32,.32);display:flex;align-items:center;font:600 14px "DM Sans";color:#1A120C}
+.mf-chip.on{background:#3D2B1F;border-color:#3D2B1F;color:#FFF8F0}
+.ms-sec{margin-top:6px}
+.ms-col{margin-top:16px}
+.ms-sh{display:flex;align-items:flex-start;justify-content:space-between;padding:0 16px;margin-bottom:4px}
+.ms-t{font:700 22px/26px "Playfair Display";letter-spacing:-.35px;color:#1A120C;padding-top:9px}
+.ms-see{min-height:44px;display:flex;align-items:center;padding:0 8px;font:600 13px "DM Sans";letter-spacing:.15px;color:#6B4E32}
+.mr-list{margin:0 16px}
+.mr-row{display:flex;align-items:center;height:76px;padding-left:4px;gap:4px;border-bottom:1px solid rgba(74,52,32,.22)}
+.mr-det{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.mr-face{width:44px;height:44px;border-radius:22px;overflow:hidden;background:#D6C4AA;border:1px solid rgba(74,52,32,.32);flex:none}
+.mr-face.new{border:2px solid #6B4E32}
+.mr-face img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mr-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.mr-ttl{font:700 15px/20px "DM Sans";color:#1A120C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-meta{font:500 12px/17px "DM Sans";color:rgba(74,56,40,.88);white-space:nowrap}
+.mr-play{width:44px;height:44px;border-radius:22px;background:#6B4E32;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(107,78,50,.3)}
+.mr-menu{width:36px;text-align:center;font:400 20px/44px "DM Sans";color:rgba(74,56,40,.88);flex:none}
+.mbk-grid{margin:0 16px;display:flex;gap:10px}
+.mbk{position:relative;flex:1;height:148px;border-radius:4px 12px 12px 4px;overflow:hidden;box-shadow:0 6px 10px rgba(0,0,0,.22);display:flex;align-items:flex-end}
+.mbk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.mbk-g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.78) 100%)}
+.mbk-sp{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.14) 55%,rgba(255,255,255,.10) 80%,rgba(0,0,0,0))}
+.mbk-hg{position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18)}
+.mbk-dot{position:absolute;top:10px;left:18px;width:7px;height:7px;border-radius:4px;background:#E9C77B}
+.mbk-t{position:relative;padding:0 10px 12px 18px;font:700 15px/18px "Playfair Display";color:#FFF8F0;text-shadow:0 1px 4px rgba(0,0,0,.45)}
