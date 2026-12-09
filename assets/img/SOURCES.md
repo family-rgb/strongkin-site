@@ -13,6 +13,8 @@ They must not be presented as testimonials.
 | family-grandfather-granddaughter-*.webp | AI-generated, 2026-12-09, same tool, reference: app Welcome photo 2 | Prompt (3). Warmed and darkened to match the app's lamp-lit grade (see Processing) |
 | family-grandfather-grandson-*.webp | AI-generated, 2026-12-09, same tool. A first version had a phone with stray buttons; this is the regenerated edit | Prompts (4) then (4b). Lightly graded |
 | family-parents-toddler-*.webp | AI-generated, 2026-12-09, same tool, reference: app Welcome photo 5 | Prompt (5) |
+| family-siblings-family-story-*.webp | AI-generated, 2026-12-09, same tool, reference: the abuela, white-grandfather and mixed-family grid photos | Prompt (6). Light vignette only |
+| family-aunt-grown-nephew-*.webp | AI-generated, 2026-12-09, same tool, reference: the mother-and-son and Black-grandmother grid photos. A first version showed the nephew as a teenager; this is an edit that makes him clearly an adult in his late 20s | Prompts (7) then (7b). Slightly darkened and a light vignette to match the grid |
 
 Each image is exported at 600x800 and 300x400 (WebP, quality 78, 3:4), the displayed size at 2x and 1x.
 
@@ -23,6 +25,9 @@ Each image is exported at 600x800 and 300x400 (WebP, quality 78, 3:4), the displ
 4. Same style line: a Caucasian white grandfather in his late 60s with light skin, thinning gray hair and a short white beard, with blue eyes, sitting with his white grandson about 7 with sandy light-brown hair, both smiling warmly and listening to a voice message on a smartphone held between them, on a cream sofa near a window.
 4b. Edit of 4: keep the same people, sofa, framing and light, but show the phone with its screen turned toward them so the camera sees only the plain smooth dark back with a single small camera module, no buttons, icons or text; warm golden lamp-lit evening mood, slightly darker and warmer.
 5. Same style line: a mixed-race family of three, a Black father and a Hispanic mother laughing with their toddler daughter between them, all three looking at a smartphone together and smiling, sitting on a cream sofa.
+6. Same style line (references: abuela, white-grandfather and mixed-family grid photos): two adult siblings in their late 30s, a South Asian brother and sister, sitting close together on a cream sofa, both bursting into genuine laughter, listening to an old recorded family story from their late grandmother playing on a smartphone held between them; phone back toward the camera, plain dark back, one small camera module.
+7. Same style line (references: mother-and-son and Black-grandmother grid photos): a Southeast Asian (Filipino) aunt in her early 50s on a cream sofa beside her grown nephew, a young Filipino man; the nephew holds a smartphone between them with its back toward the camera; she has an arm around his shoulders; both smile warmly.
+7b. Edit of 7: keep the aunt, sofa, room, light and phone, but make the nephew clearly a grown man in his late 20s (defined jawline, light stubble, adult build).
 
 ### Processing
 Colour grade (Python/Pillow, no new dependency in the site): exposure and warmth adjusted so average brightness sits near the app's Welcome photos (about 100-110 of 255) with a soft edge vignette. Applied to the Asian and white grandfather photos most; the others got only a light vignette (and the existing mother-and-son photo a slight warm shift).
