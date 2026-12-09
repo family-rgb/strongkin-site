@@ -52,3 +52,30 @@ Adrian approved varying the clothing so the families no longer all wear cream sw
 - Parents + toddler: father in a dark slate-blue crewneck, mother in a sage-green knit sweater, toddler in a sunny-yellow top.
 
 No logos or text. Each result was compared side by side with the previous version, including zoomed crops of faces, hands, phones and the framed photo. The edits came out slightly darker because of the darker clothing, so each was brightened with a gamma curve (Python/Pillow) to its previous average brightness, keeping the realism-pass light and grain. Pillows, blankets and rooms were not changed. The mother-and-son photo (app Welcome asset, not AI) was left unchanged. File names, sizes (300x400 and 600x800 WebP, quality 78, 3:4) and alt text are unchanged.
+
+## Hero kids pose change and app preview refresh (2026-12-09)
+
+Adrian pointed out that the two main kids were holding the phone to their ear, like a phone call. In StrongKin you play a voice message and look at the screen. The new images keep the same two kids and the same room and style, and change only the pose. The old files stay in `assets/img` (nothing was deleted) but the page no longer uses them. They are listed in the "Replaced and unused" row below.
+
+| File (assets/img) | Used for | Source |
+|---|---|---|
+| welcome-hero-v2.webp (801x1201) | Hero photo (the boy) | GenerateImage edit of the old `welcome-hero.webp` (which is the app's Welcome hero). The edit prompt: same boy, face, hair, sweater, sofa, lamp-lit room and framing; eyes open, big natural grin, looking down at a phone held out in front of his chest with both hands, phone back toward the camera (plain dark, one camera module, no text). A first version looked shocked rather than happy and was redone. A second pass re-framed him toward the right so the app mockup in the hero no longer covers his phone. |
+| listening-v2.webp (700x1050) and maya-home-v2.webp (550x824) | Maya: the "What is StrongKin" photo, and the Maya photo inside every app preview (Home screen, chips, inbox rows, birthday card) | GenerateImage edit of the old `listening.webp`. Same girl, curly hair, sweater, sofa, lamp. She now holds the phone low in front of her with both hands and smiles down at the screen. One generated image, exported at the two sizes. |
+| og.jpg (1200x630, same file name, same URL on every page) | Social share card | New. The old file had a half-black right side and showed the boy with the phone at his ear. Now a dark brand panel (app icon, "StrongKin", "A little closer, every day.", "Voices and stories your family can keep.") beside a crop of the new boy photo. |
+| fam-tile-stories-v2.webp (370x370) | Family tab preview, Stories tile | Crop of the app's weekly-moment cover `wfm-story.png` (a grandfather telling a story to his family). Copied from the app repo's assets, not generated. |
+| fam-tile-albums-v2.webp (370x370) | Family tab preview, Albums tile | Crop of the app's `story-symbols/family-photo-album.png` (a leather photo album with prints). Copied from the app repo's assets, not generated. |
+| wfm-proud.webp (900x600) | Family tab preview, this week's moment photo | The app's weekly-moment cover for "Proud of someone", `wfm-proud.png`, resized. Not generated. |
+| Replaced and unused | | welcome-hero.webp, listening.webp, maya-home.webp, fam-tile-stories.webp, fam-tile-albums.webp, wfm-dinner2.webp (also wfm-dinner.webp, which was already unused). |
+
+Processing for the three new kid photos and the social card: slight reduction of the orange cast (about 12%), a touch less saturation, light grain, and brightness matched to the old images. They stay deliberately low-key and lamp-lit so they match the app's dark Home screen. Hands and phones were checked zoomed in. Export: WebP quality 78 at the old file sizes; og.jpg is JPEG quality 84.
+
+## Maya portrait for the app previews (2026-12-09)
+
+Adrian pointed out that the Home screen in the app shows the photo the parent set for the person, like a profile picture. So the app previews on the site should show a portrait of Maya, not the scene of her looking at her phone.
+
+| File (assets/img) | Used for | Source |
+|---|---|---|
+| maya-portrait.webp (550x824) | All 9 Maya spots inside the app previews: the Home screen photo (hero's small phone and the showcase Home phone), the "Maya • 9" chips (Home and Messages), the 3 Messages inbox rows, and the Family tab birthday card | GenerateImage edit of `maya-home-v2.webp`. Same girl, face, age, curly hair, dark sweater, earrings and lamp-lit living room. The phone and hands are removed, and she looks toward the camera with a warm smile, like a favorite family photo. |
+| No longer used in the page, kept in the repo | | maya-home-v2.webp (the Maya-looking-at-her-phone scene). `listening-v2.webp` (the "What is StrongKin" photo, not inside a phone mockup) and `welcome-hero-v2.webp` (hero) are unchanged. |
+
+Processing: same realism treatment as the kid photos above (orange cast reduced to match `maya-home-v2.webp`, light grain). Then the picture was moved up by 50 source pixels (the top 50 px were cropped and 50 px of the dark sweater were extended at the bottom) so her chin sits above "Good evening, Adrian" in the Home phone. Export: WebP quality 78, method 6.
