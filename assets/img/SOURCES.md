@@ -79,3 +79,9 @@ Adrian pointed out that the Home screen in the app shows the photo the parent se
 | No longer used in the page, kept in the repo | | maya-home-v2.webp (the Maya-looking-at-her-phone scene). `listening-v2.webp` (the "What is StrongKin" photo, not inside a phone mockup) and `welcome-hero-v2.webp` (hero) are unchanged. |
 
 Processing: same realism treatment as the kid photos above (orange cast reduced to match `maya-home-v2.webp`, light grain). Then the picture was moved up by 50 source pixels (the top 50 px were cropped and 50 px of the dark sweater were extended at the bottom) so her chin sits above "Good evening, Adrian" in the Home phone. Export: WebP quality 78, method 6.
+
+## Voice sample card (homepage, only when the voice sample is switched on)
+
+| File | Source | Notes |
+|---|---|---|
+| vs-envelope-thumb.webp (200x200) | Square crop of the existing `doorway-open-when.webp` (the sealed envelope in the drawer) | Resized with Pillow, WebP quality 84. No new artwork. |
