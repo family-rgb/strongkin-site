@@ -9,12 +9,13 @@ writes (next to the site's audio folder):
 
 The script text is the existing words in voice-sample.timings.json, or --script FILE (plain text).
 It is NOT part of the website's build and the site does not depend on it. It needs ffmpeg + ffprobe
-(peaks) and, for word timings, ONE of: faster-whisper or openai-whisper (pip install, on the box only).
+(peaks) and, for word timings, ONE of: torch+torchaudio (forced alignment, most accurate; used first),
+faster-whisper or openai-whisper (pip install, on the box only).
 Without either, timings fall back to an even spread over the real duration (--aligner even) and the
 script says so. Always listen/watch once after running it; the timings are good, not guaranteed.
 
-Options:  --script FILE   --bars 44   --idle-words 9   --aligner auto|faster-whisper|whisper|even
-          --model small.en   --out-dir assets/audio   --dry-run (print, write nothing)
+Options:  --script FILE   --bars 44   --idle-words 9   --aligner auto|ctc|faster-whisper|whisper|even
+          --model small.en   --out-dir assets/audio   --no-refine   --dry-run (print, write nothing)
 """
 import argparse, array, difflib, json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -60,6 +61,49 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower().replace("\u2019", "'"))
 
 
+SPOKEN = {"JR": "JUNIOR", "MR": "MISTER", "MRS": "MISSUS", "DR": "DOCTOR"}  # written forms that are said differently
+
+
+def ctc_times(audio, script):
+    """Forced alignment of the script to the audio (wav2vec2 CTC, torchaudio). Returns one start time per word,
+    or None if torch/torchaudio are not installed. Needs: pip install torch==2.8.0 torchaudio==2.8.0 (CPU build is fine)."""
+    try:
+        import torch, torchaudio
+        from torchaudio.functional import forced_align, merge_tokens
+    except ImportError:
+        return None
+    bundle = torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H
+    model = bundle.get_model().eval()
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    wav = torch.frombuffer(bytearray(raw), dtype=torch.float32)[None]
+    with torch.inference_mode():
+        emission, _ = model(wav)
+        emission = torch.log_softmax(emission, dim=-1)
+    dic = {c: i for i, c in enumerate(bundle.get_labels())}
+    spoken = []
+    for w in script:
+        t = re.sub(r"[^A-Z']", "", w.upper().replace("\u2019", "'"))
+        spoken.append(SPOKEN.get(t, t))
+    tokens, owner = [], []
+    for k, w in enumerate(spoken):
+        if not w:
+            die("script word %r has no letters to align" % script[k])
+        if tokens:
+            tokens.append(dic["|"]); owner.append(-1)
+        for ch in w:
+            tokens.append(dic[ch]); owner.append(k)
+    aligned, scores = forced_align(emission, torch.tensor([tokens], dtype=torch.int32), blank=0)
+    spans = merge_tokens(aligned[0], scores[0].exp())
+    if len(spans) != len(tokens):
+        return None
+    frame = wav.shape[1] / emission.shape[1] / 16000.0
+    start = {}
+    for sp, k in zip(spans, owner):
+        if k >= 0 and k not in start:
+            start[k] = sp.start * frame
+    return [round(start[k], 2) for k in range(len(script))]
+
+
 def heard_words(audio, aligner, model):
     """Return [(word, start_seconds)] as heard by a speech model, or None if none is installed."""
     tried = []
@@ -90,6 +134,9 @@ def align(script, heard, dur):
         if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
             for k in range(i2 - i1):
                 t[i1 + k] = heard[j1 + k][1]
+        elif tag == "replace":  # e.g. script "gonna" vs heard "going to": spread proportionally
+            for k in range(i2 - i1):
+                t[i1 + k] = heard[j1 + int(k * (j2 - j1) / (i2 - i1))][1]
     known = [i for i, v in enumerate(t) if v is not None]
     if len(known) < max(3, len(script) // 3):
         return None  # too little matched; do not pretend
@@ -111,15 +158,50 @@ def align(script, heard, dur):
     return out
 
 
+def refine(audio, words, times, dur):
+    """Speech models place word starts a little early after a pause. For the first word of each burst of
+    speech, snap its start to where the voice really begins (energy onset). Other words are left alone."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True).stdout
+    a = array.array("h")
+    a.frombytes(raw[: len(raw) // 2 * 2])
+    hop = 80  # 10 ms
+    import math
+    db = [20 * math.log10((sum(x * x for x in a[i:i + hop]) / hop) ** 0.5 / 32768 + 1e-9) for i in range(0, len(a) - hop, hop)]
+    floor = sorted(db)[len(db) // 10]
+    thr = floor + 14
+    segs, start, last = [], None, None
+    for i, v in enumerate(db):
+        if v > thr:
+            if start is None:
+                start = i
+            last = i
+        elif start is not None and i - last > 15:  # 150 ms of quiet ends a burst
+            segs.append((start / 100, last / 100)); start = None
+    if start is not None:
+        segs.append((start / 100, last / 100))
+    out, changed = list(times), []
+    for s0, e0 in segs:
+        for k, t in enumerate(out):
+            if s0 - 0.4 <= t < e0:
+                if abs(t - s0) > 0.02:
+                    changed.append((words[k], t, round(s0, 2)))
+                out[k] = round(s0, 2)
+                break
+    for k in range(1, len(out)):  # keep ascending
+        out[k] = max(out[k], round(out[k - 1] + 0.02, 2)) if out[k] <= out[k - 1] else out[k]
+    return out, changed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("audio")
     ap.add_argument("--script")
     ap.add_argument("--bars", type=int, default=44)
     ap.add_argument("--idle-words", type=int)
-    ap.add_argument("--aligner", default="auto", choices=["auto", "faster-whisper", "whisper", "even"])
+    ap.add_argument("--aligner", default="auto", choices=["auto", "ctc", "faster-whisper", "whisper", "even"])
     ap.add_argument("--model", default="small.en")
     ap.add_argument("--out-dir", default=str(SITE / "assets/audio"))
+    ap.add_argument("--no-refine", dest="refine", action="store_false", help="keep the speech model's word starts as they are")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     audio, out = Path(a.audio), Path(a.out_dir)
@@ -137,7 +219,13 @@ def main():
     dur = round(duration(audio), 2)
     bars = peaks(audio, a.bars)
     times, how = None, "even"
-    if a.aligner != "even":
+    if a.aligner in ("auto", "ctc"):
+        times = ctc_times(audio, script)
+        if times is not None:
+            how = "ctc-wav2vec2"
+        elif a.aligner == "ctc":
+            die("torch/torchaudio not installed (pip install torch==2.8.0 torchaudio==2.8.0)")
+    if times is None and a.aligner != "even":
         heard, how = heard_words(audio, a.aligner, a.model)
         if heard is None:
             print("note: no speech model installed (%s); using an EVEN spread. Install one: pip install faster-whisper" % how)
@@ -149,6 +237,10 @@ def main():
                 how = "even"
     if times is None:
         times = [round(i * dur / len(script), 2) for i in range(len(script))]
+    elif a.refine and how != "ctc-wav2vec2":
+        times, changed = refine(audio, script, times, dur)
+        for w, t0, t1 in changed:
+            print("  snapped %s: %.2f -> %.2f (voice onset)" % (w, t0, t1))
 
     tim = {"duration": dur, "idle_words": idle, "source": how,
            "words": [{"w": w, "t": t} for w, t in zip(script, times)]}

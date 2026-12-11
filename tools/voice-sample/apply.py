@@ -69,7 +69,8 @@ def build_section():
         txt = html.escape(w["w"], quote=False)
         lead = " " if i else ""   # the space lives inside the span so the words wrap cleanly
         later = ' later" data-l="1' if i >= idle else ""
-        spans.append('<span class="w%s" data-t="%s">%s%s</span>' % (later, ("%g" % ts[i]), lead, txt))
+        edge = ' data-e="1"' if (i == idle - 1 and idle < len(words)) else ""  # last word shown before the first tap
+        spans.append('<span class="w%s" data-t="%s"%s>%s%s</span>' % (later, ("%g" % ts[i]), edge, lead, txt))
     transcript = html.escape(" ".join(w["w"] for w in words), quote=False)
     bar_html = "".join('<i style="--p:%s"></i>' % ("%g" % b) for b in bars)
     label = html.escape(TITLE, quote=False)

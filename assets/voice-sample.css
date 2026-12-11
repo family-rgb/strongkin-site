@@ -30,6 +30,7 @@
 .vs-cap{position:relative;margin:9px 0 0;font:italic 500 1.02rem/1.38 "Playfair Display",Georgia,serif}
 .vs-cap .q,.vs-cap .w{color:#7A6248}
 .vs-cap .w.later{display:none}
+.vs:not(.is-open) .vs-cap .w[data-e]::after{content:"\2026"}
 .vs.is-open .vs-cap{max-height:calc(3*1.38em + 2px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.15em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.15em),transparent)}
 .vs.is-open .vs-cap.at-end{-webkit-mask-image:none;mask-image:none}
 .vs.is-open .vs-cap .w.later{display:inline}

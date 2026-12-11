@@ -32,10 +32,10 @@ When off, the page requests nothing extra. When on: one ~4 KB stylesheet, one ~4
     python3 tools/voice-sample/make-timings.py /path/to/recording.m4a
 
 * Peaks: needs `ffmpeg`/`ffprobe`. Writes 44 bars (`--bars N` to change).
-* Word timings: needs one speech model installed on the box, e.g. `python3 -m venv ~/.venvs/vs && ~/.venvs/vs/bin/pip install faster-whisper` (then run the script with that python). It transcribes with word timestamps, matches them to the script words in `voice-sample.timings.json` (or `--script FILE`), and interpolates any word the model missed.
+* Word timings, best first: (1) forced alignment with torch + torchaudio (`python3 -m venv ~/.venvs/vs && ~/.venvs/vs/bin/pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu`; downloads a 360 MB model once). It aligns the script text to the audio, so it is exact even after long pauses. (2) faster-whisper (`pip install faster-whisper "av<17"`): word times from a transcript, then each word that starts a burst of speech is snapped to the real voice onset; word times inside a burst are only about +/-0.2 s. Run the script with that venv's python. The script words come from `voice-sample.timings.json` or `--script FILE`; the caption should be what was actually said (use the transcript to check).
 * No model installed? It says so and falls back to an even spread over the real duration (`--aligner even` forces it).
 * `--dry-run` prints without writing. Re-run `apply.py enable` afterwards so the page picks up the new JSON, then listen once and watch the highlight; nudge a `t` by hand in the JSON if a word is off.
-* `idle_words` in the timings file is how many words show before the first tap (the opening line, currently 9).
+* `idle_words` in the timings file is how many words show before the first tap (the first words, currently 10, ending in an ellipsis; they must fit on one line on a phone).
 
 Changing the script words: edit the `w` values in `voice-sample.timings.json` (keep one entry per displayed word, ascending `t`), then re-run `enable`.
 
