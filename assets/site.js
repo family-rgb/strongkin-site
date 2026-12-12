@@ -43,11 +43,11 @@
         if(res.ok || res.status===409){
           setStatus(form,"You’re on the list. We’ll write when your family can join.",true);
         }else{
-          setStatus(form,"Something went wrong. You can also email family@strongkin.net.",false);
+          setStatus(form,"Something went wrong. You can also email support@strongkin.com.",false);
           if(btn)btn.disabled=false;
         }
       }catch(err){
-        setStatus(form,"Something went wrong. You can also email family@strongkin.net.",false);
+        setStatus(form,"Something went wrong. You can also email support@strongkin.com.",false);
         if(btn)btn.disabled=false;
       }
     });
