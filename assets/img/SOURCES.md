@@ -90,7 +90,7 @@ Processing: same realism treatment as the kid photos above (orange cast reduced 
 
 | File (assets/img) | Used for | Source |
 |---|---|---|
-| kid-view-dad-hero.webp (550x887) | Background photo of the Kid View Home phone (Maya's view, focused on her dad "Adrian") | Crop of the app's built-in parent avatar assets/brand/avatars/parent.png (1536x1024) from the StrongKin app repo, cropped to a portrait around the face. Studio portrait on a gray background. |
-| kid-view-dad-avatar.webp (150x100) | The "Adrian" chip photo on the Kid View phone | Same app parent avatar, resized. |
+| kid-view-dad-hero.webp (550x887) | Background photo of the Kid View Home phone (Maya's view, focused on her dad "Adrian") | GenerateImage (Dec 15, 2026) of a fictional sample dad in a warm lamp-lit living room, styled to match maya-portrait.webp. Not a real person. Resized and cropped, WebP quality 78. Approved by Adrian Dec 15, 2026. |
+| kid-view-dad-avatar.webp (150x100) | The "Adrian" chip photo on the Kid View phone | Face crop of the same generated sample dad, WebP quality 80. |
 
 Note: this is a gray studio portrait and looks cooler than the warm, lamp-lit Maya photos. The site has no warm, lamp-lit photo of a dad on his own, so it may be replaced later. Export: hero resized to 550 px wide (same as maya-portrait.webp), WebP quality 78, method 6; chip WebP quality 86.
