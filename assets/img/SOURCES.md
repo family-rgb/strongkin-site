@@ -94,3 +94,11 @@ Processing: same realism treatment as the kid photos above (orange cast reduced 
 | kid-view-dad-avatar.webp (150x100) | The "Adrian" chip photo on the Kid View phone | Face crop of the same generated sample dad, WebP quality 80. |
 
 Note: this is a gray studio portrait and looks cooler than the warm, lamp-lit Maya photos. The site has no warm, lamp-lit photo of a dad on his own, so it may be replaced later. Export: hero resized to 550 px wide (same as maya-portrait.webp), WebP quality 78, method 6; chip WebP quality 86.
+
+## Mom-and-baby voice sample (homepage, Dec 15, 2026)
+
+| File | Source | Notes |
+|---|---|---|
+| vs-baby-portrait.webp (480x600) | Adrian's own baby photo, supplied by Adrian (a phone photo of the printed photo on an engagement-party card) | Perspective-corrected and cropped to the photo inside its white border; the card text and the video overlay in the phone photo are excluded. Light cleanup only: mild noise reduction, slight white-balance correction that keeps the warm vintage tone, small exposure lift, slight sharpening. No face changes. Cropped from the bottom to 4:5 and resized with Pillow, WebP quality 82, method 6. Shared with permission. |
+
+No longer used in the page, kept in the repo: `vs-envelope-thumb.webp` (the earlier "Open when you're having a hard day" thumbnail).
