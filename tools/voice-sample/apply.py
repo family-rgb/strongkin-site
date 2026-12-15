@@ -24,7 +24,9 @@ AUDIO_REL = "assets/audio/voice-sample.m4a"
 AUDIO = SITE / AUDIO_REL
 TIMINGS = SITE / "assets/audio/voice-sample.timings.json"
 PEAKS = SITE / "assets/audio/voice-sample.peaks.json"
-TITLE = "Open when you\u2019re having a hard day"
+# Since Dec 15, 2026 the sample is Mishel telling a story about Adrian as a baby, with his baby photo.
+# The caption is static (no word-by-word highlighting), so the section is kept here as a template.
+SECTION_FILE = SITE / "tools/voice-sample/section.html"
 
 M_HEAD = ("<!--vs:head-->", "<!--/vs:head-->")
 M_SEC = ("<!--vs:section-->", "<!--/vs:section-->")
@@ -54,38 +56,15 @@ def load_json(p):
 
 
 def build_section():
-    t, pk = load_json(TIMINGS), load_json(PEAKS)
-    words, dur, idle = t["words"], float(t["duration"]), int(t.get("idle_words", 9))
+    pk = load_json(PEAKS)
     bars = pk["bars"]
-    if not words or not bars:
-        die("timings/peaks are empty")
-    ts = [float(w["t"]) for w in words]
-    if ts != sorted(ts) or ts[0] < 0 or ts[-1] > dur:
-        die("word times must be ascending and within the duration")
-    if not all(0 <= b <= 1 for b in bars):
-        die("peaks must be between 0 and 1")
-    spans = []
-    for i, w in enumerate(words):
-        txt = html.escape(w["w"], quote=False)
-        lead = " " if i else ""   # the space lives inside the span so the words wrap cleanly
-        later = ' later" data-l="1' if i >= idle else ""
-        edge = ' data-e="1"' if (i == idle - 1 and idle < len(words)) else ""  # last word shown before the first tap
-        spans.append('<span class="w%s" data-t="%s"%s>%s%s</span>' % (later, ("%g" % ts[i]), edge, lead, txt))
-    transcript = html.escape(" ".join(w["w"] for w in words), quote=False)
+    if not bars or not all(0 <= b <= 1 for b in bars):
+        die("peaks must be a non-empty list between 0 and 1")
+    tpl = SECTION_FILE.read_text(encoding="utf-8").strip()
     bar_html = "".join('<i style="--p:%s"></i>' % ("%g" % b) for b in bars)
-    label = html.escape(TITLE, quote=False)
-    return (
-        M_SEC[0]
-        + '<div class="vs" id="voice-sample" role="group" aria-label="Voice sample: %s" data-src="%s" data-duration="%s">' % (label, AUDIO_REL, "%g" % dur)
-        + '<div class="vs-top"><span class="vs-art"><img src="assets/img/vs-envelope-thumb.webp" alt="" width="200" height="200" decoding="async"></span>'
-        + '<div class="vs-txt"><p class="vs-kicker">Open When</p><p class="vs-title">%s</p></div>' % label
-        + '<button type="button" class="vs-btn" aria-label="Play voice sample: %s" aria-describedby="vs-transcript">%s%s%s</button></div>' % (label, PLAY, PAUSE, LOAD)
-        + '<div class="vs-wave-row"><div class="vs-wave" aria-hidden="true">%s<span class="vs-prog"></span></div><span class="vs-time" aria-hidden="true">%s</span></div>' % (bar_html, mm_ss(dur))
-        + '<p class="vs-cap" aria-hidden="true"><span class="q">\u201c</span>%s<span class="q">\u201d</span></p>' % "".join(spans)
-        + '<p class="sr-only" id="vs-transcript">Transcript: %s</p>' % transcript
-        + '<audio preload="none"></audio></div>'
-        + M_SEC[1]
-    )
+    if tpl.count("{{BARS}}") != 1:
+        die("section.html must contain {{BARS}} exactly once")
+    return tpl.replace("{{BARS}}", bar_html)
 
 
 def strip(s):
@@ -110,9 +89,13 @@ def main():
         ok = on == have
         print("audio %s, index.html %s -> %s" % ("present" if have else "missing", "on" if on else "off", "OK" if ok else "MISMATCH"))
         if on:
-            n = len(re.findall(r'class="w[ "]', src.split(M_SEC[0])[1].split(M_SEC[1])[0]))
-            if n != len(load_json(TIMINGS)["words"]):
-                print("page words do not match timings.json; run enable again")
+            sec = src.split(M_SEC[0])[1].split(M_SEC[1])[0]
+            if "vs-baby-portrait.webp" not in sec or 'class="vs-cap vs-cap-static"' not in sec:
+                print("page does not have the mom-and-baby section; run enable again")
+                ok = False
+            n = len(re.findall(r'<i style="--p:', sec))
+            if n != len(load_json(PEAKS)["bars"]):
+                print("page waveform bars do not match peaks.json; run enable again")
                 ok = False
         sys.exit(0 if ok else 1)
     elif cmd == "disable":

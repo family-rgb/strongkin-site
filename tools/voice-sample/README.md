@@ -1,7 +1,7 @@
 # Homepage voice sample
 
-One short voice clip on the homepage ("Open when you're having a hard day"), above the waitlist card.
-Tap to play/pause, no autoplay, words light up as they are spoken. **It is off until a recording exists.**
+One short voice clip on the homepage, above the waitlist card. Since Dec 15, 2026 it is Adrian's mom, Mishel, telling a story about him as a baby, next to his baby photo (before that it was "Open when you're having a hard day", where the words lit up as they were spoken).
+Tap to play/pause, no autoplay. **It is off until a recording exists.**
 
 ## State of things
 
@@ -46,3 +46,14 @@ Changing the script words: edit the `w` values in `voice-sample.timings.json` (k
 * Caption: ~3-line window, bottom fade while more text is below, auto-scrolls to keep the current word visible. Highlight follows `audio.currentTime` via `requestAnimationFrame`.
 * Anonymous play counting: `play` (audio actually started), `half` (past 50%) and `complete` are each sent at most once per page load to the `voice_sample_events` table (insert-only for the public key). Only the event, phone/computer and the referring domain are stored; no cookie, IP or id. Bots, Do Not Track and Global Privacy Control are skipped, and a failed request never affects playback. Weekly numbers: see the Monday report query kept with the tracking plan.
 * Everything under `tools/` is published by GitHub Pages like the rest of the repo; it contains no secrets.
+
+## Mom-and-baby sample (Dec 15, 2026)
+
+* Recording: Mishel's voice message from the StrongKin app (95.6 s). The homepage plays a 28.6 s cut of two pieces, joined at natural pauses with short fades:
+  * 42.80-53.30 s: "When I looked at you after I gave birth, you looked exactly like your dad, and you had big lips,"
+  * 74.42-92.60 s: "and you had this beautiful smile when you started smiling ... Love you."
+  * Left out on purpose: the birth lead-in before 42.80 s (includes the midwife's name and medical details) and 53.30-74.42 s (the nickname story).
+* Same format as before: AAC in .m4a, mono, 44.1 kHz, about 80 kb/s, about -16.5 LUFS, stored at `assets/audio/voice-sample.m4a`.
+* Layout: the baby photo (`assets/img/vs-baby-portrait.webp`) is the picture, with the play button in its bottom-right corner. The caption under the waveform is static: "Adrian's mom, Mishel, telling a story about him as a baby." / "Imagine hearing your mom tell yours." / "Shared with permission." There is no word-by-word highlighting any more, so `voice-sample.timings.json` only records the duration.
+* The section markup lives in `tools/voice-sample/section.html` (`{{BARS}}` is filled from `voice-sample.peaks.json`). `apply.py enable` rebuilds the section from that template, so it keeps this layout.
+* Play counting is unchanged.
