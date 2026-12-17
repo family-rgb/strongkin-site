@@ -60,3 +60,36 @@ function upd(){const hb=hero.getBoundingClientRect().bottom;const anyVisible=for
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp=document.getElementById('waitlist-email-hero');inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>inp.focus({preventScroll:true}),450)});
 })();
+
+/* Mobile swipe carousel dots for "Inside the app" */
+(()=>{
+  const scroller=document.querySelector('.dark .phones');
+  const dots=[...document.querySelectorAll('.phones-dots button')];
+  if(!scroller||!dots.length)return;
+  const figs=[...scroller.querySelectorAll(':scope > figure')];
+  let raf=0;
+  function sync(){
+    raf=0;
+    const mid=scroller.scrollLeft+scroller.clientWidth/2;
+    let best=0,bestDist=Infinity;
+    figs.forEach((f,i)=>{
+      const c=f.offsetLeft+f.offsetWidth/2;
+      const d=Math.abs(c-mid);
+      if(d<bestDist){bestDist=d;best=i}
+    });
+    dots.forEach((b,i)=>{
+      const on=i===best;
+      b.classList.toggle('is-on',on);
+      b.setAttribute('aria-selected',String(on));
+    });
+  }
+  scroller.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});
+  dots.forEach((b,i)=>{
+    b.addEventListener('click',()=>{
+      const f=figs[i];
+      if(!f)return;
+      const left=f.offsetLeft-(scroller.clientWidth-f.offsetWidth)/2;
+      scroller.scrollTo({left,behavior:'smooth'});
+    });
+  });
+})();
