@@ -547,3 +547,30 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
   .hero .hero-art{order:7;margin-top:26px}
   .hero .tag,.hero h1,.hero p.lead,.hero .hero-signup,.hero .hero-vs,.hero .badges{width:100%}
 }
+
+/* Compact Features grid (Dec 17, 2026): 2 columns on phones, 3 on desktop */
+#features .grid.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#features .fg .card{padding:16px 14px 16px;border-radius:18px;display:flex;flex-direction:column}
+#features .fg .card .ic{width:36px;height:36px;font-size:17px;margin-bottom:10px}
+#features .fg .card h3{font-size:1.08rem;line-height:1.2;margin:0 0 6px}
+#features .fg .card .ex{font:italic 500 .95rem/1.3 "Playfair Display",Georgia,serif;color:var(--brown);margin:0 0 6px}
+#features .fg .card p:not(.ex){font-size:.86rem;line-height:1.4}
+#features .center{margin-bottom:26px}
+@media(min-width:861px){
+  #features .grid.fg{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  #features .fg .card{padding:24px 24px 24px;border-radius:22px}
+  #features .fg .card .ic{width:44px;height:44px;font-size:20px;margin-bottom:14px}
+  #features .fg .card h3{font-size:1.3rem;margin:0 0 8px}
+  #features .fg .card .ex{font-size:1.12rem;margin:0 0 8px}
+  #features .fg .card p:not(.ex){font-size:.98rem;line-height:1.5}
+  #features .center{margin-bottom:40px}
+}
+/* Slightly roomier text area inside the 2-column phone cards */
+@media(max-width:860px){#features .fg .card{padding:16px 12px}}
+@media(max-width:380px){#features .fg .card{padding:16px 10px}}
+
+/* Photo-top Features cards (Dec 17, 2026): full-bleed 16:9 image at the top of each card */
+#features .fg .card .ph{margin:-16px -12px 12px;aspect-ratio:16/9;overflow:hidden;background:#E8DCC8;border-bottom:1px solid rgba(107,78,50,.18)}
+#features .fg .card .ph img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:380px){#features .fg .card .ph{margin:-16px -10px 12px}}
+@media(min-width:861px){#features .fg .card .ph{margin:-24px -24px 16px}}
