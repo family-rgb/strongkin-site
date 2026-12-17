@@ -115,3 +115,12 @@ The compact 6-card Features grid shows a 16:9 photo at the top of each card. All
 | feat-stories.webp | Family Stories | `assets/images/weekly-family-moment/wfm-39-family-recipe.png` (a grandmother sharing a handwritten family recipe with her grandchildren) |
 | feat-albums.webp | Photo albums with voices | `assets/images/story-symbols/family-photo-album.png` (a leather photo album with prints) |
 | feat-private.webp | Private & kid-safe | `assets/images/weekly-family-moment/wfm-warm-evening.png` (a mother and father on a porch with their two children at golden hour). Darkened slightly (a mild contrast curve, then about 15% darker) to match the light level of the other cards |
+
+## Journal phone preview — Memory books (2026-12-17)
+
+Both books use the app's own hardcover art, so they match the Journal tab in the app.
+
+| File (assets/img) | Source | Notes |
+|---|---|---|
+| journal-book-family.webp (440x643) | Cover photo: site family-grandmother-grandchildren-600.webp (AI-generated family illustration, see above). Hardcover: StrongKin app assets/journal/journal-front-frame-parchment.png + assets/journal/journal-front-cover-mask.png | Photo fitted into the app's front-cover window, clipped by the app mask, app frame laid on top. Title and count are live HTML text. |
+| journal-book-scene.webp (440x643) | Cover photo: StrongKin app assets/family-photo-albums/summer-cover.png (beach scene, no people). Hardcover: same app frame and mask | Same process. |

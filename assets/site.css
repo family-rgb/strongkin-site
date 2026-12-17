@@ -427,8 +427,10 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 .h-ask>span:first-child{font:700 24px/30px "Playfair Display";letter-spacing:-.4px;color:#1A120C}
 .h-ask-chev{font:500 18px "DM Sans";color:#6B4E32;margin-top:-1px}
 .j-foot{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:4px;font:500 13px/18px "DM Sans";color:rgba(74,56,40,.88)}
-.phones figure:nth-child(2) .msg-pg{animation-delay:1.6s}
-.phones figure:nth-child(3) .fb-scroll{animation-delay:3.2s}
+.phones figure:nth-child(2) .h-page{animation-delay:1.2s}
+.phones figure:nth-child(3) .msg-pg{animation-delay:2.4s}
+.phones figure:nth-child(4) .fb-scroll{animation-delay:3.6s}
+.phones figure:nth-child(5) .pg{animation-delay:4.8s}
 @media (prefers-reduced-motion:reduce){.home .h-page,.fam.fb .fb-scroll{animation:none}}
 
 /* 2026-12-09 — Messages showcase phone matches the current app (main d986347): filter chips, "Recent" rows
@@ -475,7 +477,7 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 .app.home.kid .cdot{width:30px;height:30px}
 .app.home.kid .cdot .ski{width:30px;height:30px}
 .app.home.kid .h-photo{object-position:50% 22%}
-.app.home.kid .h-ask{display:none}
+/* Kid View bottom Ask + Interview rows match ChildHomeContent + ChildPersonActionButton */
 .phones figure.kid-fig figcaption{max-width:236px;margin-left:auto;margin-right:auto}
 /* 5 previews lay out as 3 + 2 on wide screens */
 @media(min-width:861px){.phones{max-width:780px;margin-left:auto;margin-right:auto}}
@@ -614,3 +616,23 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
   .phones-dots button.is-on{width:22px;background:var(--gold-l)}
   .phones-hint{margin:0;font-size:.82rem;color:rgba(234,223,203,.72);letter-spacing:.01em}
 }
+/* Child-side Home bottom action rows (ChildHomeContent + ChildPersonActionButton quiet) */
+.kid-ask-actions{position:absolute;left:20px;right:20px;top:762px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.kid-ask-row{display:flex;align-items:center;gap:14px;padding:7px 0}
+.kid-ask-av{width:54px;height:54px;border-radius:27px;overflow:hidden;flex:none;border:1.5px solid rgba(74,52,32,.22);background:#D6C4AA}
+.kid-ask-av img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.kid-ask-lbl{font:700 24px/30px "Playfair Display";letter-spacing:-.4px;color:#1A120C}
+
+/* Journal tab Memory books (2-up hardcover shelf: linen + custom photo) + secondary pill CTAs */
+.j-pill-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#F3EADF;border:1px solid rgba(74,52,32,.26);font:600 14px/18px "DM Sans";color:#3D2B1F;box-shadow:0 2px 6px rgba(61,43,31,.08)}
+.letter-trow{display:flex;align-items:center;gap:6px;min-width:0}
+.letter-trow b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.letter-row .evc .letter-badge{flex:none;padding:2px 6px;border-radius:999px;background:#6B4E32;color:#FFF8F0;font:700 9.5px/12px "DM Sans";letter-spacing:.6px}
+
+/* Journal Memory books — real app hardcover (JournalCollectionBookCover: journal-front-frame-parchment + journal-front-cover-mask, 880x1286) baked into the book images */
+.j-books{display:flex;gap:14px;width:100%;align-items:flex-start}
+.j-book{position:relative;flex:1 1 0;min-width:0;aspect-ratio:880/1286;filter:drop-shadow(1px 3px 4px rgba(42,28,18,.18))}
+.j-book>img{display:block;width:100%;height:100%;object-fit:contain}
+.j-book-meta{position:absolute;left:10.23%;right:0;top:3.19%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px 6px;text-align:center}
+.j-book-meta b{font:700 13px/16px "Playfair Display";letter-spacing:-.2px;color:rgba(255,248,240,.96);text-shadow:0 1px 4.5px rgba(0,0,0,.58);white-space:nowrap;max-width:100%}
+.j-book-meta span{font:600 10px/12px "DM Sans";color:rgba(255,248,240,.88);text-shadow:0 1px 3px rgba(0,0,0,.48);white-space:nowrap}
