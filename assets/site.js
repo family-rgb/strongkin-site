@@ -53,3 +53,10 @@
     });
   });
 })();
+
+/* Sticky "Join the waitlist" bar on phones: shows after the hero form scrolls away, hides while any signup form is visible. */
+(()=>{const bar=document.getElementById('m-sticky');if(!bar)return;const hero=document.querySelector('form[data-source="homepage-hero"]');const forms=[...document.querySelectorAll('form.waitlist')];
+function upd(){const hb=hero.getBoundingClientRect().bottom;const anyVisible=forms.some(f=>{const r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});const show=hb<64&&!anyVisible;bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',String(!show));bar.querySelector('a').tabIndex=show?0:-1}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp=document.getElementById('waitlist-email-hero');inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>inp.focus({preventScroll:true}),450)});
+})();
