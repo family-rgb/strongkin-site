@@ -102,3 +102,16 @@ Note: this is a gray studio portrait and looks cooler than the warm, lamp-lit Ma
 | vs-baby-portrait.webp (480x600) | Adrian's own baby photo, supplied by Adrian (a phone photo of the printed photo on an engagement-party card) | Perspective-corrected and cropped to the photo inside its white border; the card text and the video overlay in the phone photo are excluded. Light cleanup only: mild noise reduction, slight white-balance correction that keeps the warm vintage tone, small exposure lift, slight sharpening. No face changes. Cropped from the bottom to 4:5 and resized with Pillow, WebP quality 82, method 6. Shared with permission. |
 
 No longer used in the page, kept in the repo: `vs-envelope-thumb.webp` (the earlier "Open when you're having a hard day" thumbnail).
+
+## Features grid photo-top cards (homepage, Dec 17, 2026)
+
+The compact 6-card Features grid shows a 16:9 photo at the top of each card. All six are crops of existing StrongKin app artwork; nothing new was generated. Each is cropped to 16:9 and resized to 720x405 (WebP, quality 84, method 6). Like the other family images, the people shown are illustrations, not real customers.
+
+| File (assets/img/features) | Card | Source (app repo) |
+|---|---|---|
+| feat-voice.webp | Voice messages & replies | `assets/brand/scenes/onboarding-listening-boy.png` (a boy smiling at his phone) |
+| feat-future.webp | Future messages | `assets/images/family-moment/occasions/dear-future-you.png` (a sealed envelope and a clock) |
+| feat-open-when.webp | Open When | `assets/images/open-when/open-when-miss.png` (envelopes by a rainy window) |
+| feat-stories.webp | Family Stories | `assets/images/weekly-family-moment/wfm-39-family-recipe.png` (a grandmother sharing a handwritten family recipe with her grandchildren) |
+| feat-albums.webp | Photo albums with voices | `assets/images/story-symbols/family-photo-album.png` (a leather photo album with prints) |
+| feat-private.webp | Private & kid-safe | `assets/images/weekly-family-moment/wfm-warm-evening.png` (a mother and father on a porch with their two children at golden hour). Darkened slightly (a mild contrast curve, then about 15% darker) to match the light level of the other cards |
