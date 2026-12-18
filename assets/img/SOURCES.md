@@ -135,3 +135,10 @@ Adrian picked a new hero photo and a warmer photo for the small Home phone in th
 | hero-phone-family.webp (550x1050) | Background photo of the hero's small Home phone only, replaces maya-portrait.webp there. The "Maya • 9" chip and all other maya-portrait.webp spots are unchanged. | GenerateImage (Dec 18, 2026): a fictional grandmother and granddaughter laughing together, warm golden light, cropped and resized to the .h-photo ratio. Not real people. WebP. Approved by Adrian Dec 18, 2026. |
 
 No longer used in the page for the hero: welcome-hero-v2.webp (kept in the repo).
+
+## Family Stories phone preview (Inside the app, local mockup 2026-12-18)
+
+| Files (assets/img) | Source | Notes |
+|---|---|---|
+| fs-hero-grandma.webp (786x523) | StrongKin app asset `assets/images/story-symbols/grandma-knitting-teacup.png` | Header art of the About Grandma chapter (`storyCategoryBannerSymbol('grandma-story')`). Resized, WebP quality 80. |
+| fs-about-know.webp, fs-about-before.webp, fs-about-growing.webp, fs-about-mistake.webp, fs-about-grew.webp, fs-about-scared.webp, fs-about-friend.webp, fs-about-choice.webp, fs-about-strength.webp, fs-about-young.webp, fs-about-met.webp, fs-about-raising.webp (200x200 each) | StrongKin app assets `assets/question-covers/q-<same id>.jpg` | Per-prompt covers from `lib/storyPromptSymbolOverrides.ts` for the About chapter questions. Resized to 200x200, WebP quality 78. |
