@@ -430,7 +430,7 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 .phones figure:nth-child(2) .h-page{animation-delay:1.2s}
 .phones figure:nth-child(3) .msg-pg{animation-delay:2.4s}
 .phones figure:nth-child(4) .fb-scroll{animation-delay:3.6s}
-.phones figure:nth-child(5) .pg{animation-delay:4.8s}
+/* journal delay moved to nth-child(6) below (6th album phone inserted) */
 @media (prefers-reduced-motion:reduce){.home .h-page,.fam.fb .fb-scroll{animation:none}}
 
 /* 2026-12-09 — Messages showcase phone matches the current app (main d986347): filter chips, "Recent" rows
@@ -679,3 +679,83 @@ footer a{color:#EADFCB;margin-right:18px}footer .brand{color:#fff}
 /* Longer one-line captions under each preview phone */
 .phones figcaption{max-width:236px;margin-left:auto;margin-right:auto;line-height:1.35;text-wrap:balance}
 @media(max-width:860px) and (min-width:601px){.phones figcaption{max-width:236px}}
+
+/* 2026-12-18 local mockup — Inside the app: 6th phone, an open shared album photo with several family voices.
+   Matched to app components/family/FamilyPhotoAlbumDetailScreen.tsx (photo page, page mode), MessageListeningCard,
+   TalkingPortrait, FamilyPhotoVoiceRecorder ("Add a voice"). Album photo pages are pushed screens: no tab bar. */
+.app.oa{background:#1E1611}
+.app.oa .sb.light{position:absolute;left:0;right:0;top:0;background:transparent;color:#FFF8F0;z-index:9}
+.oa-scroll{position:absolute;top:0;left:0;right:0;bottom:0;width:393px;overflow:hidden}
+.oa-page{position:relative;width:393px;background:#F3EADF;animation:skscroll 14s ease-in-out infinite;animation-delay:4.8s}
+.oa-hero{position:relative;min-height:341px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#1E1611;padding-top:131px}
+.oa-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.oa-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.55) 0%,rgba(12,9,7,.28) 28%,rgba(12,9,7,.62) 58%,rgba(12,9,7,.94) 100%)}
+.oa-top{position:absolute;top:67px;left:16px;right:16px;z-index:10;display:flex;justify-content:space-between}
+.oa-round{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#1E1611;border:1px solid #5A4630}
+.oa-bottom{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;padding:0 22px 44px}
+.oa-kicker{font:700 12px/16px "DM Sans";letter-spacing:1.2px;text-transform:uppercase;color:#F0D898}
+.oa-player{display:flex;flex-direction:column;gap:4px}
+.oa-speaker{display:flex;justify-content:center;margin-top:4px;margin-bottom:2px}
+.oa-ring{display:flex;width:104px;height:104px;border-radius:52px;padding:3px;background:linear-gradient(135deg,#F2E4BC,#D8B15A,#8A6B28);box-shadow:0 0 12px rgba(216,177,90,.28);opacity:.85}
+.oa-ring-in{display:block;flex:1;border-radius:49px;overflow:hidden;background:#1E1611}
+.oa-ring-in img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.oa-card{display:flex;flex-direction:column;gap:14px;padding:2px 4px 4px}
+.oa-name{font:700 20px/26px "Playfair Display";letter-spacing:-.3px;color:#FFF8F0;text-align:center}
+.oa-wave{display:flex;align-items:center;height:68px;gap:3px}
+.oa-wave i{flex:1;min-width:2px;border-radius:3px;background:rgba(216,177,90,.58)}
+.oa-scrub{display:flex;align-items:center;gap:10px}
+.oa-time{width:36px;text-align:center;font:500 12px "DM Sans";color:#D8B15A}
+.oa-track{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(216,177,90,.66)}
+.oa-track i{position:absolute;left:0;top:-4.5px;width:12px;height:12px;border-radius:6px;background:#D8B15A;border:2px solid #120E0C;margin-left:-6px}
+.oa-transport{display:flex;align-items:center;justify-content:center;gap:30px;padding-top:2px}
+.oa-skip{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);border:1px solid rgba(216,177,90,.35)}
+.oa-play{width:76px;height:76px;border-radius:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#F2E4BC,#D8B15A,#8A6B28);box-shadow:0 8px 20px rgba(216,177,90,.42)}
+.oa-play svg{margin-left:3px}
+.oa-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oa-chip{min-height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;background:#1E1611;border:1px solid #5A4630;font:600 14px "DM Sans";color:#FFF8F0}
+.oa-chip.on{background:#F0D898;border-color:#F0D898;color:#1A120C}
+.oa-add{height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(107,78,50,.14);border:1px solid rgba(74,52,32,.32);font:600 16px "DM Sans";color:#6B4E32}
+.oa-words{position:relative;margin-top:-24px;border-radius:24px 24px 0 0;background:#F3EADF;border-top:1px solid rgba(74,52,32,.32);padding:24px 24px 58px}
+.oa-story{font:700 20px/30px "Playfair Display";letter-spacing:-.2px;color:#1A120C}
+.oa-meta{font:500 13px/18px "DM Sans";color:#4A3828;padding-top:18px}
+.phones figure:nth-child(6) .pg{animation-delay:6s}
+@media (prefers-reduced-motion:reduce){.oa-page{animation:none}}
+/* 2026-12-18 local mockup — Phone 5 as a Family Recipes page (recipe mode of FamilyPhotoAlbumDetailScreen:
+   recipe name as the big title on the photo; Ingredients / Steps / Backstory on the words page). */
+.oa-title{font:700 30px/36px "Playfair Display";letter-spacing:-.4px;color:#FFF8F0}
+.oa-body{display:flex;flex-direction:column;gap:18px}
+.oa-block{display:flex;flex-direction:column;gap:6px}
+.oa-label{font:700 12px/16px "DM Sans";letter-spacing:.8px;text-transform:uppercase;color:#6B4E32}
+.oa-line{font:400 17px/25px "DM Sans";color:#1A120C}
+/* 2026-12-18 local mockup — Phone 2 kid-side focus picker open (HomeChildSwitcher, theme "child", Modal centered):
+   backdrop rgba(0,0,0,.55), menu HOME.surface #F3EADF, radius 16, max width 320, kicker "Who are you focusing on?". */
+.kid .kd-backdrop{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:0 16px}
+.kid .kd-menu{width:100%;max-width:320px;border-radius:16px;background:#F3EADF;border:1px solid rgba(74,52,32,.32);overflow:hidden;text-align:left}
+.kid .kd-kicker{font:600 11px/14px "DM Sans";letter-spacing:1.2px;text-transform:uppercase;color:rgba(74,56,40,.76);padding:14px 16px 8px}
+.kid .kd-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(74,52,32,.22)}
+.kid .kd-row:last-child{border-bottom:0}
+.kid .kd-row.on{background:rgba(107,78,50,.14)}
+.kid .kd-av{width:40px;height:40px;border-radius:20px;overflow:hidden;border:1.5px solid rgba(74,52,32,.32);flex:none;background:#D6C4AA}
+.kid .kd-av img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.kid .kd-copy{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kid .kd-name{font:700 20px/25px "Playfair Display";letter-spacing:-.3px;color:#1A120C}
+.kid .kd-row.on .kd-name{color:#6B4E32}
+.kid .kd-meta{font:500 12px/16px "DM Sans";color:rgba(74,56,40,.76)}
+.kid .kd-check{font:700 18px "DM Sans";color:#6B4E32}
+/* Recipe page: photo sits lower so the speaker portrait lands on the wall, not a face; status bar gets a soft shade so scrolled chips don't collide with 9:41. */
+.oa-recipe-shade{position:absolute;left:0;right:0;top:0;height:64px;z-index:8;pointer-events:none;background:linear-gradient(180deg,rgba(18,14,12,.92) 0%,rgba(18,14,12,.7) 60%,rgba(18,14,12,0) 100%)}
+
+/* 2026-12-18 local mockup — Phone 2 (Maya's view): the "Who are you focusing on?" picker briefly opens,
+   shows the five family members, highlights Adrian (Dad) as if tapped, then fades away before the page scrolls.
+   Phone 2 gets its own 14s scroll timing (same loop length as skscroll) so the picker never overlaps the scroll. */
+.phones figure.kid-fig .h-page{animation-name:kdscroll;animation-duration:14s;animation-delay:0s}
+@keyframes kdscroll{0%,40%{transform:translateY(0)}58%,74%{transform:translateY(var(--sk,0px))}94%,100%{transform:translateY(0)}}
+.kid .kd-backdrop{opacity:0;visibility:hidden;animation:kdpicker 14s ease-in-out infinite}
+.kid .kd-menu{transform:scale(.94);animation:kdmenu 14s ease-in-out infinite}
+.kid .kd-row.on{animation:kdpick 14s ease-in-out infinite}
+/* 0-2.0s clean screen · 2.0-2.45s picker fades/scales in · 2.45-4.3s five members visible
+   · 4.3-4.9s Adrian row pulses as the selection · 4.9-5.4s picker fades out · 5.6s scroll starts */
+@keyframes kdpicker{0%,14.3%{opacity:0;visibility:hidden}17.5%,35%{opacity:1;visibility:visible}38.6%,100%{opacity:0;visibility:hidden}}
+@keyframes kdmenu{0%,14.3%{transform:scale(.94)}17.5%,35%{transform:scale(1)}38.6%,100%{transform:scale(.96)}}
+@keyframes kdpick{0%,30.7%{background:rgba(107,78,50,.14);box-shadow:none}32.5%{background:rgba(107,78,50,.30);box-shadow:inset 0 0 0 2px rgba(107,78,50,.55)}35%,100%{background:rgba(107,78,50,.14);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.phones figure.kid-fig .h-page,.kid .kd-backdrop,.kid .kd-menu,.kid .kd-row.on{animation:none}.kid .kd-backdrop{opacity:0;visibility:hidden}}

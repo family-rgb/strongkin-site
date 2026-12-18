@@ -142,3 +142,11 @@ No longer used in the page for the hero: welcome-hero-v2.webp (kept in the repo)
 |---|---|---|
 | fs-hero-grandma.webp (786x523) | StrongKin app asset `assets/images/story-symbols/grandma-knitting-teacup.png` | Header art of the About Grandma chapter (`storyCategoryBannerSymbol('grandma-story')`). Resized, WebP quality 80. |
 | fs-about-know.webp, fs-about-before.webp, fs-about-growing.webp, fs-about-mistake.webp, fs-about-grew.webp, fs-about-scared.webp, fs-about-friend.webp, fs-about-choice.webp, fs-about-strength.webp, fs-about-young.webp, fs-about-met.webp, fs-about-raising.webp (200x200 each) | StrongKin app assets `assets/question-covers/q-<same id>.jpg` | Per-prompt covers from `lib/storyPromptSymbolOverrides.ts` for the About chapter questions. Resized to 200x200, WebP quality 78. |
+
+## Inside the app — shared album photo phone (local mockup, Dec 18, 2026)
+
+| Files (assets/img) | Source | Notes |
+|---|---|---|
+| album-sunday-dinner.webp (864x1152) | AI-generated, 2026-12-18, Grok Bot image generation (GenerateImage), style reference: `family-grandmother-grandchildren-600.webp` | Multi-generational African American family laughing around a Sunday dinner table in golden evening light; upper-center left open (lamp and wall) so the speaker portrait on the album photo page does not cover a face. Converted to WebP quality 80. Illustration, not a real family. |
+| fs-hero-family.webp (786x523) | StrongKin app asset `assets/images/story-symbols/family-tree-heirloom.png` | Family chapter hero banner (`storyChapterBanner('family')`). Center-cropped to 786x523, WebP quality 82. |
+| fs-family-roots.webp, fs-family-sacrificed.webp, fs-family-believes.webp, fs-family-built.webp, fs-family-nevermet.webp (200x200 each) | StrongKin app assets `assets/images/story-symbols/family-tree-heirloom.png`, `family-quilt-chair.png`, `story-family-believes.png`, `family-front-door.png`, `family-photo-album.png` | Per-prompt covers from `lib/storyPromptSymbolOverrides.ts` for family-1 to family-5. Center square crop, WebP quality 78. |
