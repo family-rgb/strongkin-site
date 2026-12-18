@@ -93,3 +93,74 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
     });
   });
 })();
+
+/* Anonymous homepage scroll milestones (homepage_scroll_events). Same privacy pattern as the
+   voice sample counts: sends only the milestone, phone/computer and the referring site's domain.
+   No cookie, id, IP or page URL is stored. Each milestone is sent at most once per page load,
+   when its section comes into view. Fire-and-forget: never changes the page. Homepage only. */
+(()=>{
+  if(!document.querySelector('main#main > section.hero'))return;   // homepage only (site.js loads on every page)
+  const host=location.hostname;
+  if(location.protocol==='file:'||host==='localhost'||host==='127.0.0.1'||host==='[::1]'||host==='::1'||host==='')return;   // local previews never count
+  const ua=navigator.userAgent||'';
+  if(navigator.webdriver===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||
+     /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|pingdom|uptime|monitor/i.test(ua))return;
+  if(!('IntersectionObserver' in window))return;
+  const URL_='https://kfldepdiedsbhuvicsjv.supabase.co/rest/v1/homepage_scroll_events';
+  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmbGRlcGRpZWRzYmh1dmljc2p2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1OTU1ODksImV4cCI6MjA5MzE3MTU4OX0.96vENPUlUpr-VynZx9hBO-qA91qDgMOrPAlqXAI1f74';
+  const phone=/Mobi|iPhone|iPod/i.test(ua)||(window.matchMedia&&matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<600);
+  const device=phone?'phone':'computer';
+  function refHost(){
+    try{
+      if(!document.referrer)return null;
+      const h=new URL(document.referrer).hostname.toLowerCase();
+      if(!/^[a-z0-9.-]{1,100}$/.test(h)||/(^|\.)strongkin\.(com|net)$/.test(h))return null;   // own site counts as direct
+      return h;
+    }catch(e){return null}
+  }
+  const ref=refHost();
+  const sent={};
+  function track(milestone){
+    if(sent[milestone])return;
+    sent[milestone]=1;
+    try{
+      const p=fetch(URL_,{
+        method:'POST',keepalive:true,
+        headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},
+        body:JSON.stringify({milestone:milestone,device:device,referrer_host:ref})
+      });
+      if(p&&p.catch)p.catch(()=>{});
+    }catch(e){}
+  }
+  track('page_view');
+  // Top to bottom. A section counts once any part of it is on screen, or once it has been scrolled past
+  // (so a fast flick or a jump link that skips over a short section still counts it as reached).
+  const spots=[
+    ['hero','section.hero'],
+    ['family_circle','#family-circle'],
+    ['founder','#founder'],
+    ['features','#features'],
+    ['how','#how'],
+    ['inside_app','section.dark'],
+    ['faq','#faq'],
+    ['signup_cta','section.cta']
+  ];
+  const order=spots.map(s=>s[0]);
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      const m=names.get(en.target);
+      const passed=en.boundingClientRect.bottom<=0;
+      if(!en.isIntersecting&&!passed)return;
+      io.unobserve(en.target);
+      const i=order.indexOf(m);
+      for(let k=0;k<=i;k++)track(order[k]);   // reaching a section means everything above it was passed
+    });
+  },{threshold:0});
+  const names=new WeakMap();
+  spots.forEach(([m,sel])=>{
+    const el=document.querySelector(sel);
+    if(!el)return;
+    names.set(el,m);
+    io.observe(el);
+  });
+})();
