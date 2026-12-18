@@ -124,3 +124,14 @@ Both books use the app's own hardcover art, so they match the Journal tab in the
 |---|---|---|
 | journal-book-family.webp (440x643) | Cover photo: site family-grandmother-grandchildren-600.webp (AI-generated family illustration, see above). Hardcover: StrongKin app assets/journal/journal-front-frame-parchment.png + assets/journal/journal-front-cover-mask.png | Photo fitted into the app's front-cover window, clipped by the app mask, app frame laid on top. Title and count are live HTML text. |
 | journal-book-scene.webp (440x643) | Cover photo: StrongKin app assets/family-photo-albums/summer-cover.png (beach scene, no people). Hardcover: same app frame and mask | Same process. |
+
+## Hero photo refresh (homepage, Dec 18, 2026)
+
+Adrian picked a new hero photo and a warmer photo for the small Home phone in the hero. Both are new files, so caches pick them up automatically. The old files stay in `assets/img` (nothing was deleted) but the page no longer uses them for these two spots.
+
+| File (assets/img) | Used for | Source |
+|---|---|---|
+| welcome-hero-v3.webp (853x1280) | Hero photo, replaces welcome-hero-v2.webp | GenerateImage (Dec 18, 2026): a fictional multigenerational family (grandmother, mother, father, young child) gathered on a sunlit living room couch, laughing together while listening to a voice message on the phone the grandmother holds, with the back of the phone toward the camera. Not real people. To keep every face clear of the overlapping phone mockup on mobile and desktop, matching curtain and bookshelf background was extended above and to the left of the generated image. WebP quality 88, method 6. Approved by Adrian Dec 18, 2026. |
+| hero-phone-family.webp (550x1050) | Background photo of the hero's small Home phone only, replaces maya-portrait.webp there. The "Maya • 9" chip and all other maya-portrait.webp spots are unchanged. | GenerateImage (Dec 18, 2026): a fictional grandmother and granddaughter laughing together, warm golden light, cropped and resized to the .h-photo ratio. Not real people. WebP. Approved by Adrian Dec 18, 2026. |
+
+No longer used in the page for the hero: welcome-hero-v2.webp (kept in the repo).
