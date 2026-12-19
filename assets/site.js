@@ -42,6 +42,8 @@
         });
         if(res.ok || res.status===409){
           setStatus(form,"You’re on the list. We’ll write when your family can join.",true);
+          // Meta Lead: only a confirmed NEW signup (2xx). 409 = email already on the list, not a new lead.
+          if(res.ok && typeof window.skMetaLead==="function"){try{window.skMetaLead()}catch(e){}}
         }else{
           setStatus(form,"Something went wrong. You can also email support@strongkin.com.",false);
           if(btn)btn.disabled=false;
@@ -163,4 +165,43 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
     names.set(el,m);
     io.observe(el);
   });
+})();
+
+/* Cookie preference bar for the optional Meta Pixel (homepage only). */
+(()=>{
+  const C=window.skMetaConsent; if(!C)return;
+  const bar=document.getElementById('cookie-consent');
+  const link=document.getElementById('cookie-settings');
+  if(!bar||!link)return;
+  const sticky=document.getElementById('m-sticky');
+  link.hidden=false;
+  function place(){
+    // Phones: sit just above the sticky "Join the waitlist" bar whenever it is showing.
+    let off=0;
+    if(sticky && getComputedStyle(sticky).display!=='none' && sticky.classList.contains('on')){
+      off=Math.round(sticky.getBoundingClientRect().height)+12;
+    }
+    bar.style.setProperty('--cc-off', off+'px');
+  }
+  function open(focus){
+    bar.hidden=false; place();
+    requestAnimationFrame(()=>{place(); bar.classList.add('show')});
+    if(focus){const b=bar.querySelector('[data-cc="accept"]'); if(b)b.focus({preventScroll:true})}
+  }
+  function close(){
+    bar.classList.remove('show');
+    const done=()=>{bar.hidden=true};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)done(); else setTimeout(done,220);
+  }
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('[data-cc]'); if(!b)return;
+    if(b.dataset.cc==='accept')C.accept(); else C.decline();
+    close();
+    if(link && bar.contains(document.activeElement))link.focus({preventScroll:true});
+  });
+  link.addEventListener('click',()=>{ if(bar.hidden)open(true); else close(); });
+  addEventListener('scroll',()=>{if(!bar.hidden)place()},{passive:true});
+  addEventListener('resize',()=>{if(!bar.hidden)place()});
+  if(sticky && 'MutationObserver' in window)new MutationObserver(()=>{if(!bar.hidden)place()}).observe(sticky,{attributes:true,attributeFilter:['class']});
+  if(C.shouldAsk())open(false);
 })();
