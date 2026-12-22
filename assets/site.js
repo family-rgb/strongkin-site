@@ -167,13 +167,49 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
   });
 })();
 
-/* Cookie preference bar for the optional Meta Pixel (homepage only). */
+/* Cookie preference bar for the Meta Pixel (homepage only).
+   mode 'us'     : US visitors, pixel on by default -> "Got it" / "Opt out".
+   mode 'optin'  : non-US or unknown time zone, strict opt-in -> "Accept" / "Decline".
+   mode 'signal' : Global Privacy Control / Do Not Track is on -> pixel stays off; shown only
+                   when the visitor opens Cookie settings, and says the signal is honored. */
 (()=>{
   const C=window.skMetaConsent; if(!C)return;
   const bar=document.getElementById('cookie-consent');
   const link=document.getElementById('cookie-settings');
   if(!bar||!link)return;
+  const txt=bar.querySelector('.cc-txt');
+  const btns=bar.querySelector('.cc-btns');
   const sticky=document.getElementById('m-sticky');
+  const PRIVACY=' <a href="privacy.html">Privacy</a>';
+  const COPY={
+    us:{text:'We use Meta cookies to measure ads \u2014 never your email or family content.',
+        buttons:[['accept','Got it'],['decline','Opt out']]},
+    optin:{text:'May we use optional cookies from Meta to measure our Facebook and Instagram ads? Your family\u2019s content is never shared.',
+        buttons:[['accept','Accept'],['decline','Decline']]},
+    signal:{text:'Your browser is sending a privacy signal (Global Privacy Control or Do Not Track), so the Meta Pixel stays off.',
+        buttons:[['close','Close']]}
+  };
+  function render(){
+    const mode=C.mode(), c=COPY[mode]||COPY.optin;
+    let note='';
+    if(mode==='us'){
+      const s=C.saved();
+      note=s==='denied'?' The Meta Pixel is currently off.':(s==='granted'?'':'');
+    }else if(mode==='optin'){
+      const s=C.saved();
+      note=s==='granted'?' Optional Meta cookies are currently on.':(s==='denied'?' Optional Meta cookies are currently off.':'');
+    }
+    txt.innerHTML='';
+    txt.appendChild(document.createTextNode(c.text+note));
+    txt.insertAdjacentHTML('beforeend',PRIVACY);
+    btns.innerHTML='';
+    c.buttons.forEach(([cc,label])=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='cc-btn'; b.dataset.cc=cc; b.textContent=label;
+      btns.appendChild(b);
+    });
+    bar.dataset.mode=mode;
+  }
   link.hidden=false;
   function place(){
     // Phones: sit just above the sticky "Join the waitlist" bar whenever it is showing.
@@ -184,9 +220,10 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
     bar.style.setProperty('--cc-off', off+'px');
   }
   function open(focus){
+    render();
     bar.hidden=false; place();
     requestAnimationFrame(()=>{place(); bar.classList.add('show')});
-    if(focus){const b=bar.querySelector('[data-cc="accept"]'); if(b)b.focus({preventScroll:true})}
+    if(focus){const b=bar.querySelector('.cc-btn'); if(b)b.focus({preventScroll:true})}
   }
   function close(){
     bar.classList.remove('show');
@@ -195,7 +232,8 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
   }
   bar.addEventListener('click',e=>{
     const b=e.target.closest('[data-cc]'); if(!b)return;
-    if(b.dataset.cc==='accept')C.accept(); else C.decline();
+    const a=b.dataset.cc;
+    if(a==='accept')C.accept(); else if(a==='decline')C.decline();
     close();
     if(link && bar.contains(document.activeElement))link.focus({preventScroll:true});
   });

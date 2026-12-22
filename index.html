@@ -5,9 +5,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-rr-32.png?v=3"><link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-rr-48.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-rr-192.png?v=3"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" href="assets/fonts/PlayfairDisplay_500Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/site.css"><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fa77cd8d7534c30a435630f01e9364f"}'></script>
-<!-- Meta Pixel (consent-gated). Homepage only.
-     Meta's base code is included below but is loaded only after the visitor clicks Accept, so before
-     consent (or after Decline) the browser sends nothing to Meta at all. No <noscript> pixel on purpose:
+<!-- Meta Pixel (consent rules below). Homepage only.
+     US visitors: on by default (opt-out). Everyone else: only after Accept (opt-in).
+     Global Privacy Control / Do Not Track always keep it off. No <noscript> pixel on purpose:
      it could not check consent. -->
 <script>
 (function(w,d){
@@ -15,6 +15,32 @@
   var PIXEL='3028795837479599', KEY='sk_ad_consent', granted=false, pvSent=false, loaded=false, leadFired=false;
   function read(){try{return w.localStorage.getItem(KEY)}catch(e){return null}}
   function save(v){try{w.localStorage.setItem(KEY,v)}catch(e){}}
+  // Browser privacy signals. Checked first and always win, even over a saved "granted".
+  function signal(){
+    try{
+      var n=w.navigator||{};
+      return n.globalPrivacyControl===true||n.doNotTrack==='1'||w.doNotTrack==='1'||n.msDoNotTrack==='1';
+    }catch(e){return false}
+  }
+  // Best-effort US detection for static GitHub Pages, which cannot see the visitor's country:
+  // the browser's IANA time zone. US 50 states + DC zones, plus legacy US/* aliases.
+  // US territories (e.g. America/Puerto_Rico, Pacific/Guam) are deliberately left out, so they
+  // keep strict opt-in. Unknown/missing/non-US zones fail safe to strict opt-in.
+  // A US visitor travelling abroad gets opt-in; a non-US visitor with a US zone gets default-on.
+  // Optional future improvement: a Cloudflare Worker that passes the IP country.
+  var US_TZ={};
+  ('America/New_York America/Detroit America/Kentucky/Louisville America/Kentucky/Monticello '+ 
+   'America/Indiana/Indianapolis America/Indiana/Vincennes America/Indiana/Winamac America/Indiana/Marengo '+ 
+   'America/Indiana/Petersburg America/Indiana/Vevay America/Indiana/Tell_City America/Indiana/Knox '+ 
+   'America/Chicago America/Menominee America/North_Dakota/Center America/North_Dakota/New_Salem America/North_Dakota/Beulah '+ 
+   'America/Denver America/Boise America/Phoenix America/Los_Angeles '+ 
+   'America/Anchorage America/Juneau America/Sitka America/Metlakatla America/Yakutat America/Nome America/Adak Pacific/Honolulu '+ 
+   'America/Louisville America/Indianapolis America/Fort_Wayne America/Knox_IN America/Atka '+ 
+   'US/Eastern US/Central US/Mountain US/Arizona US/Pacific US/Alaska US/Aleutian US/Hawaii US/Michigan US/East-Indiana US/Indiana-Starke'
+  ).split(' ').forEach(function(z){US_TZ[z]=1});
+  function isUS(){
+    try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;return !!(tz&&US_TZ[tz])}catch(e){return false}
+  }
   function loadPixel(){
     if(loaded)return;
     loaded=true;
@@ -34,7 +60,9 @@
     w.fbq('init', PIXEL, {}, {autoConfig:false});
   }
   function grant(){
+    if(signal()){revoke();return}   // privacy signal: never load
     granted=true; loadPixel();
+    if(typeof w.fbq!=='function'){granted=false;return}
     w.fbq('consent','grant');
     if(!pvSent){pvSent=true; w.fbq('track','PageView')}
   }
@@ -46,10 +74,11 @@
       doms.forEach(function(dm){d.cookie=n+'=; Max-Age=0; path=/'+(dm?'; domain='+dm:'')});
     });
   }
+  function hasMetaCookies(){return /(^|;\s*)_fb[pc]=/.test(d.cookie)}
   function revoke(){
     var was=granted; granted=false;
     if(loaded&&typeof w.fbq==='function')w.fbq('consent','revoke');
-    if(was)clearMetaCookies();
+    if(was||hasMetaCookies())clearMetaCookies();
   }
   // Called by the waitlist form only after Supabase confirms a NEW signup (HTTP 2xx).
   w.skMetaLead=function(){
@@ -57,19 +86,32 @@
     try{if(w.sessionStorage.getItem('sk_meta_lead')==='1'){leadFired=true;return}}catch(e){}
     leadFired=true;
     try{w.sessionStorage.setItem('sk_meta_lead','1')}catch(e){}
-    if(!granted||typeof w.fbq!=='function')return;   // no consent: nothing sent, nothing queued for later
+    if(!granted||signal()||typeof w.fbq!=='function')return;   // no consent: nothing sent, nothing queued for later
     var eid='sk-lead-'+(w.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
     w.fbq('track','Lead',{},{eventID:eid});   // no parameters, no email, no form data
   };
   w.skMetaConsent={
-    get:function(){return granted?'granted':(read()||'unset')},
-    accept:function(){save('granted');grant()},
+    // Effective state: 'blocked' when a privacy signal is on, otherwise the saved choice or 'unset'.
+    get:function(){if(signal())return 'blocked';return granted?'granted':(read()==='denied'?'denied':'unset')},
+    saved:function(){var c=read();return c==='granted'||c==='denied'?c:'unset'},
+    signal:signal,
+    isUS:isUS,
+    // Which notice to show: 'signal' | 'us' (opt-out) | 'optin' (Accept/Decline).
+    mode:function(){return signal()?'signal':(isUS()?'us':'optin')},
+    accept:function(){if(signal()){revoke();return}save('granted');grant()},
     decline:function(){save('denied');revoke()},
-    shouldAsk:function(){var c=read();return c!=='granted'&&c!=='denied'}
+    // Auto-show the bar only when there is no saved choice and no privacy signal.
+    shouldAsk:function(){if(signal())return false;var c=read();return c!=='granted'&&c!=='denied'}
   };
-  // Only a saved, explicit Accept loads the pixel. No choice, Decline, Global Privacy Control
-  // or Do Not Track all mean: nothing is loaded and nothing is sent to Meta.
-  if(read()==='granted')grant();
+  // Priority: 1) privacy signal -> off; 2) saved denied -> off; 3) saved granted -> on;
+  // 4) no choice + US time zone -> on by default; 5) no choice + non-US/unknown -> off until Accept.
+  (function(){
+    if(signal()){revoke();return}
+    var c=read();
+    if(c==='denied'){revoke();return}
+    if(c==='granted'){grant();return}
+    if(isUS())grant();
+  })();
 })(window,document);
 </script>
 <!-- End Meta Pixel -->
@@ -106,5 +148,5 @@
 <section id="faq"><div class="wrap"><div class="center"><p class="eyebrow">Questions</p><h2>Frequently asked</h2></div><div class="faq"><details><summary>Who is StrongKin for?</summary><p>Anyone who’s family. Parents and kids, grandparents, aunts and uncles, cousins, nieces and nephews — StrongKin is one place for all of you to send voice messages, share stories and stay close to each other, whoever’s talking and whoever’s listening.</p></details><details><summary>Is my family’s information private?</summary><p>Your family’s voices belong to your family. Your messages, photos and letters are stored in your StrongKin account and shared only with the family members you connect. We don’t sell your data and we don’t show ads. Read the <a href="privacy.html">privacy policy</a> for the details.</p></details><details><summary>Is it safe for kids?</summary><p>Children use a separate, simplified view. A child’s device is paired to the family only with a parent’s approval, and there are no public profiles, feeds, or messages from strangers.</p></details><details><summary>Does it work on Android?</summary><p>Yes. StrongKin is coming soon to both iPhone (App Store) and Android (Google Play).</p></details><details><summary>Can grandparents, aunts and uncles use it?</summary><p>Yes. StrongKin is for the whole family, not just parents. Grandparents, aunts, uncles and cousins can be part of your family in the app to send messages, letters and stories, and hear the kids’ replies.</p></details><details><summary>What if we don’t have internet?</summary><p>Replies recorded offline are saved on the device and sent automatically once you’re connected again.</p></details></div></div></section>
 <section class="cta"><div class="wrap"><img src="assets/img/icon-180.png" alt="StrongKin app icon" width="84" height="84" loading="lazy"><h2>A little closer, every day.</h2><p style="color:var(--muted);margin-bottom:24px">Start with one message. They’ll keep it for years.</p><div class="signup-card"><form class="waitlist" data-source="homepage-cta" action="#" method="post"><div class="waitlist-row"><label class="sr-only" for="waitlist-email-cta">Email address</label><input id="waitlist-email-cta" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="Email address"><div class="hp" aria-hidden="true"><label for="waitlist-company-cta">Company</label><input id="waitlist-company-cta" type="text" name="company" tabindex="-1" autocomplete="off"></div><button type="submit" class="btn btn-lit">Join the waitlist</button></div><p class="waitlist-note">No ads. We’ll only email you when your family can join. <a href="privacy.html">Privacy</a></p><p class="waitlist-status" role="status" aria-live="polite"></p></form></div><div class="badges"><span class="badge-soon" role="img" aria-label="Coming soon to the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.2-.8-2.2-4.1zM13.9 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Coming soon to the</small>App Store</span></span><span class="badge-soon" role="img" aria-label="Coming soon to Android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5a1.5 1.5 0 003 0V19h2v3.5a1.5 1.5 0 003 0V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8A1.5 1.5 0 002 9.5v7a1.5 1.5 0 003 0v-7A1.5 1.5 0 003.5 8zm17 0A1.5 1.5 0 0019 9.5v7a1.5 1.5 0 003 0v-7A1.5 1.5 0 0020.5 8zm-4.97-5.84l1.3-1.3a.5.5 0 10-.71-.71l-1.48 1.48A5.9 5.9 0 0012 1c-.96 0-1.86.23-2.66.63L7.85.15a.5.5 0 10-.71.71l1.31 1.31A5.97 5.97 0 006 7h12a5.97 5.97 0 00-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg><span><small>Coming soon to</small>Android</span></span></div></div></section></main><footer><div class="wrap"><div><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="34" height="34">StrongKin</a><p style="margin:.6em 0 0"><em style="color:#E8C878">A little closer, every day.</em></p><div class="social" aria-label="StrongKin on social media"><a href="https://www.instagram.com/strongkinapp/" target="_blank" rel="noopener" aria-label="StrongKin on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@strongkinapp" target="_blank" rel="noopener" aria-label="StrongKin on TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v6.1c0 3.6-2.9 5.9-6.1 5.9A5.9 5.9 0 0 1 4.6 15c0-3.5 3-6.2 6.7-5.8v3.2c-1.8-.4-3.5.8-3.5 2.6 0 1.5 1.2 2.6 2.7 2.6 1.6 0 2.7-1.1 2.7-3V3h3.4z"/></svg></a><a href="https://www.youtube.com/@strongkinapp" target="_blank" rel="noopener" aria-label="StrongKin on YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1L10 15.1z"/></svg></a></div></div>
 <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><button type="button" class="cookie-settings" id="cookie-settings" hidden>Cookie settings</button></nav><p style="margin:0">&copy; 2026 StrongKin. All rights reserved.</p></div></footer><script src="assets/site.js" defer></script><!--vs:script--><script src="assets/voice-sample.js" defer></script><!--/vs:script--><div class="m-sticky" id="m-sticky" aria-hidden="true"><span>Private family voices</span><a class="btn btn-lit" href="#waitlist-email-hero" tabindex="-1">Join the waitlist</a></div>
-<div class="cc" id="cookie-consent" role="region" aria-label="Cookie preferences" hidden><div class="cc-in"><p class="cc-txt">May we use optional cookies from Meta to measure our Facebook and Instagram ads? Your family’s content is never shared. <a href="privacy.html">Privacy</a></p><div class="cc-btns"><button type="button" class="cc-btn" data-cc="accept">Accept</button><button type="button" class="cc-btn" data-cc="decline">Decline</button></div></div></div>
+<div class="cc" id="cookie-consent" role="region" aria-label="Cookie preferences" hidden><div class="cc-in"><p class="cc-txt" id="cc-txt">May we use optional cookies from Meta to measure our Facebook and Instagram ads? Your family’s content is never shared. <a href="privacy.html">Privacy</a></p><div class="cc-btns"><button type="button" class="cc-btn" data-cc="accept">Accept</button><button type="button" class="cc-btn" data-cc="decline">Decline</button></div></div></div>
 </body></html>
