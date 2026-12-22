@@ -182,7 +182,7 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
   const sticky=document.getElementById('m-sticky');
   const PRIVACY=' <a href="privacy.html">Privacy</a>';
   const COPY={
-    us:{text:'We use the Meta Pixel to measure our Facebook and Instagram ads \u2014 never your email, family content, or kids\u2019 info. You can turn it off anytime.',
+    us:{text:'We use Meta cookies to measure ads \u2014 never your email or family content.',
         buttons:[['accept','Got it'],['decline','Opt out']]},
     optin:{text:'May we use optional cookies from Meta to measure our Facebook and Instagram ads? Your family\u2019s content is never shared.',
         buttons:[['accept','Accept'],['decline','Decline']]},
