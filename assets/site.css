@@ -778,3 +778,13 @@ footer .cookie-settings[hidden]{display:none}
   .cc{left:12px;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom) + var(--cc-off,0px));padding:14px 14px 14px;border-radius:18px}
 }
 @media(prefers-reduced-motion:reduce){.cc{transition:none}}
+
+/* 2026-12-23 — post-signup "Share with your family" button (hidden until a confirmed signup) */
+.waitlist-share{margin:14px 0 2px}
+.waitlist-share[hidden]{display:none}
+.waitlist-share-btn{padding:12px 22px;font-size:.98rem;cursor:pointer;border:0;font-family:inherit;gap:9px;min-width:15.5em;justify-content:center}
+.waitlist-share-btn svg{width:19px;height:19px;fill:none;stroke:#2A1C12;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.waitlist-share-btn:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.waitlist-share-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.features-cta .waitlist-share,.cta .waitlist-share{text-align:center}
+@media(max-width:860px){.waitlist-share-btn{width:100%;min-width:0}}

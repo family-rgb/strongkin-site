@@ -44,6 +44,7 @@
           setStatus(form,"You’re on the list. We’ll write when your family can join.",true);
           // Meta Lead: only a confirmed NEW signup (2xx). 409 = email already on the list, not a new lead.
           if(res.ok && typeof window.skMetaLead==="function"){try{window.skMetaLead()}catch(e){}}
+          showShare(form);
         }else{
           setStatus(form,"Something went wrong. You can also email support@strongkin.com.",false);
           if(btn)btn.disabled=false;
@@ -55,6 +56,58 @@
     });
   });
 })();
+
+/* Post-signup "Share with your family": revealed only after a confirmed signup (2xx or 409 already-on-list). */
+const SHARE_URL="https://strongkin.com";
+const SHARE_DATA={title:"StrongKin",text:"I just joined the StrongKin waitlist — a private place for our whole family to share voices and stories.",url:SHARE_URL};
+function legacyCopy(text){
+  const ta=document.createElement("textarea");
+  ta.value=text;ta.setAttribute("readonly","");ta.setAttribute("aria-hidden","true");
+  ta.style.cssText="position:fixed;top:0;left:-9999px;opacity:0";
+  document.body.appendChild(ta);
+  const prev=document.activeElement;
+  ta.select();ta.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  ta.remove();
+  if(prev&&prev.focus)try{prev.focus({preventScroll:true})}catch(e){}
+  return ok;
+}
+async function copyShareLink(){
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+    try{await navigator.clipboard.writeText(SHARE_URL);return true}catch(e){}
+  }
+  return legacyCopy(SHARE_URL);
+}
+function showShare(form){
+  let box=form.querySelector(".waitlist-share");
+  if(!box){
+    box=document.createElement("div");
+    box.className="waitlist-share";
+    box.innerHTML='<button type="button" class="btn btn-lit waitlist-share-btn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M6 11H5.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H18"/></svg><span class="waitlist-share-label">Share with your family</span></button><p class="waitlist-share-live" aria-live="polite"></p>';
+    const status=form.querySelector(".waitlist-status");
+    if(status)status.insertAdjacentElement("afterend",box);else form.appendChild(box);
+    const btn=box.querySelector(".waitlist-share-btn");
+    const label=box.querySelector(".waitlist-share-label");
+    const live=box.querySelector(".waitlist-share-live");
+    let timer=0;
+    const feedback=(msg)=>{
+      clearTimeout(timer);
+      label.textContent=msg;
+      live.textContent="";
+      setTimeout(()=>{live.textContent=msg},30);
+      timer=setTimeout(()=>{label.textContent="Share with your family";live.textContent=""},2500);
+    };
+    const copyFallback=async()=>{const ok=await copyShareLink();feedback(ok?"Link copied":"Copy this link: "+SHARE_URL)};
+    btn.addEventListener("click",async()=>{
+      if(typeof navigator.share==="function"){
+        try{await navigator.share(SHARE_DATA);return}
+        catch(err){if(err&&err.name==="AbortError")return}
+      }
+      await copyFallback();
+    });
+  }
+  box.hidden=false;
+}
 
 /* Sticky "Join the waitlist" bar on phones: shows after the hero form scrolls away, hides while any signup form is visible. */
 (()=>{const bar=document.getElementById('m-sticky');if(!bar)return;const hero=document.querySelector('form[data-source="homepage-hero"]');const forms=[...document.querySelectorAll('form.waitlist')];
