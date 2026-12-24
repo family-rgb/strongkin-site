@@ -113,7 +113,8 @@ function showShare(form){
 (()=>{const bar=document.getElementById('m-sticky');if(!bar)return;const hero=document.querySelector('form[data-source="homepage-hero"]');const forms=[...document.querySelectorAll('form.waitlist')];
 function upd(){const hb=hero.getBoundingClientRect().bottom;const anyVisible=forms.some(f=>{const r=f.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});const show=hb<64&&!anyVisible;bar.classList.toggle('on',show);bar.setAttribute('aria-hidden',String(!show));bar.querySelector('a').tabIndex=show?0:-1}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp=document.getElementById('waitlist-email-hero');inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>inp.focus({preventScroll:true}),450)});
+/* Tap: go to the nearest signup form below the visitor (never yank back to the top); if none is below, use the last form. */
+bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const y=scrollY+innerHeight*0.35;let target=forms.find(f=>f.getBoundingClientRect().top+scrollY>y);if(!target)target=forms[forms.length-1];const inp=target.querySelector('input[type=email]')||target;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;inp.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>inp.focus({preventScroll:true}),reduce?0:450)});
 })();
 
 /* Mobile swipe carousel dots for "Inside the app" */
@@ -294,5 +295,17 @@ bar.querySelector('a').addEventListener('click',e=>{e.preventDefault();const inp
   addEventListener('scroll',()=>{if(!bar.hidden)place()},{passive:true});
   addEventListener('resize',()=>{if(!bar.hidden)place()});
   if(sticky && 'MutationObserver' in window)new MutationObserver(()=>{if(!bar.hidden)place()}).observe(sticky,{attributes:true,attributeFilter:['class']});
-  if(C.shouldAsk())open(false);
+  if(C.shouldAsk()){
+    /* Phones: keep the first screen clear (Mom's voice story + signup). Show the slim bar after a small scroll or tap. */
+    const phone=matchMedia('(max-width:860px)');
+    if(!phone.matches || scrollY>40){open(false)}
+    else{
+      let waiting=true;
+      const reveal=()=>{if(!waiting)return;waiting=false;removeEventListener('scroll',onScroll);removeEventListener('pointerdown',reveal);removeEventListener('keydown',reveal);if(bar.hidden && C.shouldAsk())open(false)};
+      const onScroll=()=>{if(scrollY>40)reveal()};
+      addEventListener('scroll',onScroll,{passive:true});
+      addEventListener('pointerdown',reveal,{passive:true});
+      addEventListener('keydown',reveal);
+    }
+  }
 })();
