@@ -848,3 +848,6 @@ footer .cookie-settings[hidden]{display:none}
   nav.links{white-space:nowrap}
   nav.links a{margin-left:10px;font-size:.86rem}
 }
+
+/* Footer trademark notice (pending USPTO application: TM, not the registered mark) */
+footer .footer-tm{display:block;margin-top:4px;font-size:.86rem;opacity:.85}
