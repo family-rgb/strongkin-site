@@ -31,7 +31,7 @@
 
   // Prepared for the waitlist-signup Edge Function (docs/supabase). OFF until that function is
   // deployed and Adrian approves turning it on. While false, nothing extra is sent anywhere.
-  const ATTRIBUTION_FN=null; // e.g. 'https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/waitlist-signup'
+  const ATTRIBUTION_FN='https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/waitlist-signup'; // e.g. 'https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/waitlist-signup'
   function newEventId(){
     try{if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID()}catch(e){}
     try{const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}catch(e){}
