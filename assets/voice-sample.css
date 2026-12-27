@@ -74,3 +74,36 @@
 .vs-photo .vs-btn{left:auto;top:auto;right:8px;bottom:8px;transform:none;width:44px;height:44px}
 .vs-photo .vs-btn:active{transform:scale(.95)}
 .vs-photo .vs-btn svg{width:19px;height:19px}
+
+/* 2026-12-27 — make Mom's voice card unmistakably playable. Audio file unchanged. */
+.vs.hero-vs{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vs-tap{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px 6px 9px;border-radius:999px;background:rgba(232,200,120,.22);border:1px solid rgba(168,135,58,.38);color:#6B4E32;font:600 .82rem/1 "DM Sans",sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.vs-tap svg{width:12px;height:12px;fill:#8A6A24;flex:none}
+.vs.is-playing .vs-tap{background:rgba(201,168,76,.32)}
+.vs.is-playing .vs-tap svg{display:none}
+.hero-vs:not(.is-playing):not(.is-loading) .vs-btn{animation:vs-cue 2.6s ease-in-out infinite}
+@keyframes vs-cue{0%,100%{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -2px 3px rgba(90,64,18,.28),0 8px 18px -8px rgba(120,90,30,.65),0 0 0 5px rgba(232,200,120,.18)}50%{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -2px 3px rgba(90,64,18,.28),0 8px 18px -8px rgba(120,90,30,.65),0 0 0 10px rgba(232,200,120,.34)}}
+@media(max-width:600px){.vs-tap{margin-top:9px;font-size:.8rem;padding:6px 11px 6px 8px}}
+@media(prefers-reduced-motion:reduce){.hero-vs .vs-btn{animation:none!important}}
+
+/* Short phones: keep Mom's card, the form and the trust lines together above the fold.
+   Photo on the left; title, play cue, waveform and caption stacked on the right. Same card, same audio. */
+@media(max-width:860px) and (max-height:760px){
+.hero .hero-vs{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 12px}
+.hero .hero-vs .vs-top-photo{display:contents}
+.hero .hero-vs .vs-photo{grid-column:1;grid-row:1/span 3;width:104px}
+.hero .hero-vs .vs-txt{grid-column:2;grid-row:1}
+.hero .hero-vs .vs-wave-row{grid-column:2;grid-row:2;margin-top:8px}
+.hero .hero-vs .vs-cap{grid-column:2;grid-row:3;margin-top:7px;gap:2px}
+.hero .hero-vs .vs-wave{height:16px}
+.hero .hero-vs .vs-wave i{width:2.5px}
+.hero .hero-vs .vs-title{font-size:1.02rem}
+.hero .hero-vs .vs-tap{margin-top:7px}
+.hero .hero-vs .vs-cap-static .vs-by{font-size:.78rem}
+.hero .hero-vs .vs-cap-static .vs-imagine{font-size:.88rem;margin-top:1px}
+.hero .hero-vs .vs-cap-static .vs-perm{font-size:.66rem;margin-top:1px}
+}
+@media(max-width:860px) and (max-height:660px){
+.hero .hero-vs{padding:9px 11px}
+.hero .hero-vs .vs-photo{width:98px}
+}

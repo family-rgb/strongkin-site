@@ -851,3 +851,57 @@ footer .cookie-settings[hidden]{display:none}
 
 /* Footer trademark notice (pending USPTO application: TM, not the registered mark) */
 footer .footer-tm{display:block;margin-top:4px;font-size:.86rem;opacity:.85}
+
+/* 2026-12-27 — conversion updates: trust lines, mobile form above the app preview, playable Mom card */
+.hero-trust{list-style:none;margin:14px 0 0;padding:0 4px;max-width:34em;display:flex;flex-direction:column;gap:8px}
+.hero-trust li{display:flex;align-items:flex-start;gap:9px;font:500 .88rem/1.4 "DM Sans",sans-serif;color:var(--cocoa)}
+.hero-trust svg{flex:none;width:16px;height:16px;margin-top:2px;fill:#A8873A}
+@media(min-width:861px){.hero-trust{margin-top:16px}.hero .hero-copy>.badges{margin-top:20px}}
+@media(max-width:860px){
+.hero .hero-trust{order:6;width:100%;margin-top:12px}
+.hero .hero-signup{order:5;margin-top:14px}
+.hero .badges{order:7;margin-top:16px}
+.hero .hero-art{order:8;margin-top:22px}
+.hero-trust li{font-size:.84rem}
+}
+/* Phones: email + button on one row in the hero card, tighter hero rhythm */
+@media(max-width:860px){
+.hero .hero-signup .waitlist-row{flex-wrap:nowrap;gap:8px}
+.hero .hero-signup .waitlist input[type=email]{min-width:0;flex:1 1 auto;padding:0 12px}
+.hero .hero-signup .waitlist button[type=submit]{flex:none;white-space:nowrap;padding-left:14px;padding-right:14px}
+.hero .hero-signup .waitlist-note{margin-top:9px}
+.hero .hero-signup{padding:12px 12px 11px}
+.hero{padding-top:8px}
+.hero .tag{margin-bottom:4px}
+.hero h1{margin-bottom:0}
+.hero p.lead{margin:6px 0 10px}
+.hero .hero-signup{margin-top:12px}
+.hero .hero-trust{margin-top:10px;gap:6px}
+}
+@media(max-width:360px){
+.hero .hero-signup .waitlist button[type=submit]{padding-left:11px;padding-right:11px;font-size:.92rem}
+.hero .hero-signup .waitlist input[type=email]{font-size:.95rem}
+}
+@media(max-width:860px){
+.hero .hero-signup .waitlist-row{flex-direction:row;align-items:stretch}
+.hero .hero-signup .waitlist button.btn{width:auto}
+}
+@media(max-width:860px) and (max-height:760px){
+.hero{padding-top:6px}
+.hero h1{font-size:2.15rem}
+.hero .tag{font-size:1rem;margin-bottom:2px}
+.hero p.lead{margin:4px 0 8px;font-size:.98rem}
+.hero .hero-signup{margin-top:10px;padding:10px 12px 9px}
+.hero .hero-signup .waitlist-note{margin-top:7px}
+.hero .hero-trust{margin-top:8px;gap:4px}
+.hero .hero-trust li{font-size:.8rem;line-height:1.32}
+}
+@media(max-width:860px) and (max-height:660px){
+header.top .wrap{height:52px}
+.hero{padding-top:4px}
+.hero h1{font-size:2rem}
+.hero p.lead{margin:3px 0 7px}
+.hero .hero-signup{margin-top:8px}
+.hero .hero-signup .waitlist-note{font-size:.78rem;margin-top:6px}
+.hero .hero-trust{margin-top:7px}
+}
