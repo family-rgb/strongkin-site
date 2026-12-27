@@ -46,7 +46,8 @@
 
   const dur=()=>isFinite(audio.duration)&&audio.duration>0?audio.duration:fallbackDur;
   const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-  const setLabel=()=>btn.setAttribute('aria-label',(audio.paused?'Play':'Pause')+' voice sample: '+label);
+  const tapTxt=root.querySelector('.vs-tap-txt');
+  const setLabel=()=>{btn.setAttribute('aria-label',(audio.paused?'Play':'Pause')+' voice sample: '+label);if(!tapTxt)return;let t='Tap to hear Mom';if(!audio.paused&&!audio.ended)t='Playing…';else if(root.classList.contains('is-open')&&audio.currentTime>0&&!audio.ended)t='Paused · tap to continue';if(tapTxt.textContent!==t)tapTxt.textContent=t};
 
   function setWord(i){
     if(i===cur)return;
@@ -94,7 +95,7 @@
     timeEl.textContent=fmt(dur());setLabel();
   }
 
-  btn.addEventListener('click',()=>{
+  root.addEventListener('click',e=>{if(e.target.closest('.vs-btn, a, input, button'))return;if(window.getSelection&&String(window.getSelection()).length)return;btn.click()});btn.addEventListener('click',()=>{
     if(!audio.paused){audio.pause();return}
     if(!audio.getAttribute('src'))audio.src=root.dataset.src;   // first tap: this is the only audio request
     loading(true);

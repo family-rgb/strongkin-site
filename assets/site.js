@@ -1,3 +1,26 @@
+
+/* Campaign attribution (UTM + referrer), kept for this browser tab in sessionStorage so it survives
+   moving between strongkin.com pages. Stored only in the visitor's own browser until they join the waitlist. */
+(()=>{
+  const KEY='sk_attrib';
+  const FIELDS=['utm_source','utm_medium','utm_campaign','utm_content'];
+  const clean=(v,n)=>{if(typeof v!=='string')return null;v=v.trim().replace(/[\u0000-\u001f\u007f]/g,'');return v?v.slice(0,n):null};
+  function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')||{}}catch(e){return {}} }
+  function save(a){try{sessionStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  const a=load();
+  try{
+    const q=new URLSearchParams(location.search);
+    if(FIELDS.some(f=>q.get(f))){FIELDS.forEach(f=>{const v=clean(q.get(f),200);if(v)a[f]=v;else delete a[f]})}
+    const fb=clean(q.get('fbclid'),500); if(fb&&a.fbclid!==fb){a.fbclid=fb;a.fbclid_ts=Date.now()}
+  }catch(e){}
+  if(!('referrer' in a)){
+    let ref=null;
+    try{if(document.referrer){const u=new URL(document.referrer);if(!/(^|\.)strongkin\.(com|net)$/i.test(u.hostname))ref=clean(u.origin+u.pathname,500)}}catch(e){}
+    a.referrer=ref; // null = direct / own site; recorded once per tab
+  }
+  save(a);
+  window.skAttribution=()=>load();
+})();
 (()=>{if(!('IntersectionObserver'in window))return document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>o.observe(e))})();
 (()=>{const GAP=12;function capTarget(app,clip){const cap=app&&app.querySelector(".cap");const capTop=cap?cap.offsetTop:(app?app.clientHeight-86:766);const clipTop=clip===app?0:clip.offsetTop;return capTop-clipTop-GAP;}function measure(){document.querySelectorAll(".pg-clip").forEach(clip=>{const inner=clip.querySelector(".pg");const app=clip.closest(".app");if(!inner||!app)return;const pad=parseFloat(getComputedStyle(inner).paddingBottom)||0;const contentEnd=inner.scrollHeight-pad;const target=capTarget(app,clip);const sk=Math.max(0,Math.round(contentEnd-target));inner.style.setProperty("--sk","-"+sk+"px");});document.querySelectorAll(".phones .h-page,.phones .fb-scroll,.phones .fs-scroll,.phones .oa-scroll").forEach(inner=>{const app=inner.closest(".app");if(!app)return;let contentEnd=0;inner.querySelectorAll("*").forEach(el=>{if(el.closest(".h-sbspace"))return;if(el.offsetHeight===0)return;const pb=el.classList.contains("fb-after")?(parseFloat(getComputedStyle(el).paddingBottom)||0):0;let y=0,n=el;while(n&&n!==inner){y+=n.offsetTop;n=n.offsetParent}if(n!==inner)return;contentEnd=Math.max(contentEnd,y+el.offsetHeight-pb);});const target=inner.classList.contains("oa-scroll")?app.clientHeight-GAP:capTarget(app,app);const sk=Math.max(0,Math.round(contentEnd-target));inner.style.setProperty("--sk","-"+sk+"px");});}function init(){measure();window.addEventListener("load",measure);window.addEventListener("resize",measure);document.querySelectorAll(".pg-clip img,.phones .h-page img,.phones .fb-scroll img,.phones .fs-scroll img,.phones .oa-scroll img").forEach(img=>img.addEventListener("load",measure));}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init();})();
 (()=>{
@@ -5,6 +28,36 @@
   const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmbGRlcGRpZWRzYmh1dmljc2p2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1OTU1ODksImV4cCI6MjA5MzE3MTU4OX0.96vENPUlUpr-VynZx9hBO-qA91qDgMOrPAlqXAI1f74';
   const EMAIL=/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
   const opened=Date.now();
+
+  // Prepared for the waitlist-signup Edge Function (docs/supabase). OFF until that function is
+  // deployed and Adrian approves turning it on. While false, nothing extra is sent anywhere.
+  const ATTRIBUTION_FN=null; // e.g. 'https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/waitlist-signup'
+  function newEventId(){
+    try{if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID()}catch(e){}
+    try{const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}catch(e){}
+    return 'sk-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+  }
+  function cookie(n){const m=document.cookie.match(new RegExp('(?:^|;\\s*)'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null}
+  // Fire-and-forget: never blocks or changes the signup result.
+  function reportAttribution(email,source,eventId,isNew){
+    if(!ATTRIBUTION_FN)return;
+    try{
+      const a=(typeof window.skAttribution==='function')?window.skAttribution():{};
+      const consent=typeof window.skMetaConsentGranted==='function'&&window.skMetaConsentGranted()===true;
+      const body={email,source,event_id:eventId,is_new:!!isNew,
+        utm_source:a.utm_source||null,utm_medium:a.utm_medium||null,utm_campaign:a.utm_campaign||null,utm_content:a.utm_content||null,
+        referrer:a.referrer||null,meta_consent:consent};
+      if(consent){
+        body.event_source_url=location.href.slice(0,1000);
+        const fbp=cookie('_fbp'); if(fbp)body.fbp=fbp;
+        let fbc=cookie('_fbc');
+        if(!fbc&&a.fbclid)fbc='fb.1.'+(a.fbclid_ts||Date.now())+'.'+a.fbclid;
+        if(fbc)body.fbc=fbc;
+      }
+      const p=fetch(ATTRIBUTION_FN,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':ANON,'Authorization':'Bearer '+ANON},body:JSON.stringify(body)});
+      if(p&&p.catch)p.catch(()=>{});
+    }catch(e){}
+  }
   function setStatus(form,msg,ok){
     const status=form.querySelector(".waitlist-status");
     if(!status)return;
@@ -43,7 +96,10 @@
         if(res.ok || res.status===409){
           setStatus(form,"You’re on the list. We’ll write when your family can join.",true);
           // Meta Lead: only a confirmed NEW signup (2xx). 409 = email already on the list, not a new lead.
-          if(res.ok && typeof window.skMetaLead==="function"){try{window.skMetaLead()}catch(e){}}
+          const eventId=newEventId();
+          // Meta Lead: only a confirmed NEW signup (2xx). 409 = email already on the list, not a new lead.
+          if(res.ok && typeof window.skMetaLead==="function"){try{window.skMetaLead(eventId)}catch(e){}}
+          reportAttribution(email.toLowerCase(),form.dataset.source||"homepage",eventId,res.ok);
           showShare(form);
         }else{
           setStatus(form,"Something went wrong. You can also email support@strongkin.com.",false);
