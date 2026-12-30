@@ -3,97 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>StrongKin — A voice message</title>
+  <title>StrongKin — A recording shared with you</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#FFF8F0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StrongKin">
+  <meta property="og:title" content="A recording shared with you · StrongKin">
+  <meta property="og:image" content="https://www.strongkin.com/assets/img/listen-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="StrongKin — A recording shared with you">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A recording shared with you · StrongKin">
+  <meta name="twitter:image" content="https://www.strongkin.com/assets/img/listen-preview.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-rr-32.png?v=3">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-rr-48.png?v=3">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-rr-192.png?v=3">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-  <link rel="preload" href="assets/fonts/PlayfairDisplay_500Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/PlayfairDisplay_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <!-- Listen link (growth item 7) and page codes (item 4). No og:image / no
-       canonical on purpose: a private link should not unfurl the family's title.
-       The token stays in the URL query; it is sent only to the share function. -->
+  <!-- Listen link (growth item 7) and printed-book page codes (print item 4).
+       The preview tags and image are the same for every link on purpose: no name,
+       title or photo, so a private link never unfurls the family's details.
+       No og:url or canonical: the token stays in the URL query and is sent only
+       to the share function. -->
+  <style>
+    .listen-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+    .listen-page .listen-top{padding:18px 22px 0}
+    .listen-page .listen-top .brand{display:inline-flex;align-items:center;gap:9px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+    .listen-page .listen-top .brand img{width:30px;height:30px;border-radius:8px}
+    .listen-page .listen-main{flex:1;width:100%;max-width:440px;margin:0 auto;padding:30px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
+    .listen-page .eyebrow{margin:0}
+    .listen-page h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:2.15rem;line-height:1.14;letter-spacing:-.015em;margin:.55rem 0 .35rem;color:#221A13;overflow-wrap:anywhere;text-wrap:balance}
+    .listen-page .listen-title{margin:.1rem 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.35;color:#6B4E32;overflow-wrap:anywhere}
+    .listen-page .listen-title[hidden],.listen-page .listen-track[hidden]{display:none}
+    .listen-page .listen-track{margin:.35rem 0 0;font:500 .9rem "DM Sans",sans-serif;color:#7C6A58}
+
+    .listen-page .lp-player{width:100%;margin:26px 0 0;padding:28px 22px 20px;border-radius:26px;background:linear-gradient(180deg,#fff 0%,#FBF5EC 100%);border:1px solid #E8DCCB;box-shadow:0 10px 28px rgba(48,34,18,.08),0 1px 2px rgba(48,34,18,.05)}
+    .listen-page .lp-player[hidden],.listen-page .lp-compact[hidden],.listen-page .lp-ended-ic[hidden],.listen-page .listen-own[hidden]{display:none}
+    .lp-play{width:92px;height:92px;border-radius:50%;margin:0 auto;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 35% 28%,#C79A60 0%,#A87B43 42%,#7D582A 100%);
+      box-shadow:inset 0 2px 2px rgba(255,248,232,.55),inset 0 -4px 6px rgba(48,30,10,.38),0 10px 22px rgba(92,62,26,.32),0 2px 4px rgba(48,30,10,.2);
+      transition:transform .12s ease,box-shadow .12s ease}
+    .lp-play:active{transform:scale(.96);box-shadow:inset 0 2px 4px rgba(48,30,10,.35),0 4px 10px rgba(92,62,26,.25)}
+    .lp-play:focus-visible{outline:3px solid #C9A84C;outline-offset:3px}
+    .lp-play svg{width:34px;height:38px;fill:#FFFBF4}
+    .lp-play .ic-pause{display:none}
+    .lp-play.is-playing .ic-play{display:none}
+    .lp-play.is-playing .ic-pause{display:block}
+    .lp-play .ic-play{margin-left:5px}
+    .lp-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:46px;margin:22px 0 0;cursor:pointer;touch-action:none}
+    .lp-wave i{display:block;width:3.5px;border-radius:3px;background:#D9C7AE;transition:background .15s}
+    .lp-wave i.on{background:#8A6436}
+    .lp-times{display:flex;justify-content:space-between;font:500 .8rem "DM Sans",sans-serif;color:#8A7866;margin:6px 4px 0}
+    .listen-page .listen-ends{margin:14px 0 0;font:500 .85rem "DM Sans",sans-serif;color:#7C6A58}
+    .listen-page .listen-ends[hidden]{display:none}
+    .listen-page .listen-state{margin:0;font:500 1rem/1.45 "DM Sans",sans-serif;color:#6B4E32}
+    .listen-page .listen-state[hidden]{display:none}
+
+    .listen-page .lp-compact{width:100%;margin:22px 0 0;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;background:#FFFDF9;border:1px solid #E8DCCB;text-align:left}
+    .lp-compact .lp-play{width:46px;height:46px;flex:none;margin:0;box-shadow:inset 0 1px 1px rgba(255,248,232,.55),inset 0 -2px 3px rgba(48,30,10,.38),0 4px 10px rgba(92,62,26,.28)}
+    .lp-compact .lp-play svg{width:20px;height:22px}
+    .lp-compact .lp-play .ic-play{margin-left:3px}
+    .lp-compact-lbl{font:600 .95rem "DM Sans",sans-serif;color:#3D3228}
+    .lp-compact-lbl small{display:block;font-weight:400;color:#8A7866;font-size:.8rem;margin-top:1px}
+
+    .listen-page .lp-ended-ic{width:76px;height:76px;border-radius:50%;margin:22px auto 0;background:#F1E6D6;display:flex;align-items:center;justify-content:center}
+    .listen-page .lp-ended-ic svg{width:34px;height:34px;stroke:#8A6A45;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+    .listen-page .listen-own{width:100%;margin:18px 0 0;padding:22px 20px 20px;border-radius:24px;text-align:center;background:linear-gradient(180deg,#F8EEDD 0%,#F1E2CB 100%);border:1px solid #E2CFAE;box-shadow:0 8px 22px rgba(48,34,18,.07)}
+    .listen-page .listen-own h2{font-size:1.5rem;line-height:1.18;margin:0 0 8px;text-wrap:balance}
+    .listen-page .listen-own p{margin:0 0 16px;font-size:.95rem}
+    .lp-get{display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 20px;border-radius:999px;text-decoration:none;font:700 1.05rem "DM Sans",sans-serif;color:#FFFBF4;
+      background:linear-gradient(180deg,#B98E55 0%,#986F3B 52%,#7D582A 100%);border:1px solid rgba(255,244,224,.35);
+      box-shadow:inset 0 1.5px 0 rgba(255,248,232,.45),inset 0 -1.5px 2px rgba(48,30,10,.35),0 6px 16px rgba(92,62,26,.32),0 2px 4px rgba(48,30,10,.22)}
+    .lp-stores{display:flex;gap:10px}
+    .lp-stores[hidden],.lp-get[hidden]{display:none}
+    .lp-store{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;text-decoration:none;font:600 .98rem "DM Sans",sans-serif;color:#FFF9F0;
+      background:linear-gradient(180deg,#3A3027 0%,#241D17 60%,#19130E 100%);border:1px solid rgba(255,244,228,.16);
+      box-shadow:inset 0 1px 0 rgba(255,246,230,.22),inset 0 -1.5px 2px rgba(0,0,0,.45),0 6px 14px rgba(28,20,12,.28)}
+    .listen-page .listen-foot{margin-top:auto;padding:22px 22px 26px;text-align:center;font:400 .82rem "DM Sans",sans-serif;color:#8A7866;background:transparent}
+    .listen-page .listen-foot a{color:#8A7866}
+    @media (prefers-reduced-motion:reduce){.lp-play,.lp-wave i{transition:none}}
+  </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fa77cd8d7534c30a435630f01e9364f"}'></script>
 </head>
-<body class="join-page listen-page">
+<body class="listen-page">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="34" height="34">StrongKin</a>
-  <nav class="links" aria-label="Main"><a class="opt" href="index.html#features">Features</a><a class="opt" href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="support.html">Support</a></nav></div></header>
+  <header class="listen-top"><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="30" height="30">StrongKin</a></header>
 
-  <main id="main" class="join-main">
-    <div class="wrap join-wrap">
-      <p class="eyebrow">A voice message</p>
-      <h1 id="listenTitle">For you.</h1>
-      <p class="join-lead" id="listenFrom" hidden></p>
+  <main id="main" class="listen-main">
+    <h1 id="listenTitle">A recording shared with you</h1>
+    <p class="listen-title" id="listenName" hidden></p>
+    <p class="listen-track" id="listenTrack" hidden></p>
 
-      <div class="join-code-card listen-card" id="listenCard" aria-live="polite">
-        <p class="join-code-note" id="listenState">Loading…</p>
-        <audio id="listenAudio" controls preload="none" controlsList="nodownload" hidden></audio>
-        <p class="join-code-note" id="listenEnds" hidden></p>
-      </div>
+    <p class="listen-state" id="listenState" aria-live="polite">Loading…</p>
 
-      <section class="listen-own" id="listenOwn" aria-labelledby="listenOwnTitle" hidden>
-        <h2 id="listenOwnTitle">Keep your family’s voices too.</h2>
-        <p>StrongKin is a private place for your own family. Starting one won’t add you to the family that sent this.</p>
-        <a class="btn" href="index.html">Get StrongKin</a>
-      </section>
-
-      <p class="join-foot"><a href="index.html">What is StrongKin?</a></p>
+    <div class="lp-ended-ic" id="listenEndedIcon" hidden aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     </div>
+
+    <div class="lp-player" id="listenCard" hidden>
+      <button type="button" class="lp-play" id="listenPlay" aria-label="Play">
+        <svg class="ic-play" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z"/></svg>
+        <svg class="ic-pause" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="1" width="3.4" height="12" rx="1"/><rect x="7.6" y="1" width="3.4" height="12" rx="1"/></svg>
+      </button>
+      <div class="lp-wave" id="listenWave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      <div class="lp-times"><span id="listenNow">0:00</span><span id="listenDur">0:00</span></div>
+      <p class="listen-ends" id="listenEnds" hidden></p>
+      <audio id="listenAudio" preload="metadata" hidden></audio>
+    </div>
+
+    <div class="lp-compact" id="listenCompact" hidden>
+      <button type="button" class="lp-play" id="listenReplay" aria-label="Listen again">
+        <svg viewBox="0 0 24 24" style="fill:none;stroke:#FFFBF4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      </button>
+      <div class="lp-compact-lbl">Listen again</div>
+    </div>
+
+    <section class="listen-own" id="listenOwn" aria-labelledby="listenOwnTitle" hidden>
+      <h2 id="listenOwnTitle">Keep your family’s voices too.</h2>
+      <p>StrongKin is a private place for your family’s voices and stories.</p>
+      <!-- Download buttons. Until launch there are no public store listings, so one
+           "Get StrongKin" button goes to the homepage. On launch day, set
+           data-store-links="on" on #listenOwn, put Adrian's real listing URLs in the
+           two store links, and the App Store / Google Play buttons replace it. -->
+      <a class="lp-get" id="listenGet" href="index.html">Get StrongKin</a>
+      <div class="lp-stores" id="listenStores" hidden>
+        <a class="lp-store" id="listenAppStore" href="">App Store</a>
+        <a class="lp-store" id="listenGooglePlay" href="">Google Play</a>
+      </div>
+    </section>
   </main>
 
-  <footer><div class="wrap"><div><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="34" height="34">StrongKin</a><p style="margin:.6em 0 0"><em style="color:#E8C878">A little closer, every day.</em></p></div>
-  <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav><p style="margin:0">&copy; 2026 StrongKin. All rights reserved.<span class="footer-tm">StrongKin&trade; is a trademark of StrongKin LLC.</span></p></div></footer>
-  <script src="assets/site.js" defer></script>
+  <footer class="listen-foot"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></footer>
+
   <script>
     (function () {
       var FN = 'https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/share';
       var token = (new URLSearchParams(window.location.search).get('t') || '').trim().toLowerCase();
-      var state = document.getElementById('listenState');
-      var audio = document.getElementById('listenAudio');
-      var ends = document.getElementById('listenEnds');
-      var title = document.getElementById('listenTitle');
-      var from = document.getElementById('listenFrom');
-      var own = document.getElementById('listenOwn');
+      var $ = function (id) { return document.getElementById(id); };
+      var state = $('listenState');
+      var audio = $('listenAudio');
+      var ends = $('listenEnds');
+      var title = $('listenTitle');
+      var nameEl = $('listenName');
+      var own = $('listenOwn');
+      var card = $('listenCard');
+      var playBtn = $('listenPlay');
+      var wave = $('listenWave');
+      var nowEl = $('listenNow');
+      var durEl = $('listenDur');
+      var compact = $('listenCompact');
+      var compactSub = $('listenCompactSub');
+      var replayBtn = $('listenReplay');
+      var endedIcon = $('listenEndedIcon');
+      var trackEl = $('listenTrack');
       var tracks = [];
       var current = 0;
+      var finished = false;
+      var isBook = false;
+
+      // Launch switch for the store buttons (see the note in the markup).
+      if (own && own.getAttribute('data-store-links') === 'on') {
+        var stores = $('listenStores');
+        var ok = ['listenAppStore', 'listenGooglePlay'].every(function (id) {
+          return /^https:\/\//.test($(id).getAttribute('href') || '');
+        });
+        if (stores && ok) { stores.hidden = false; $('listenGet').hidden = true; }
+      }
+
+      // Generic titles the app writes when nobody named the recording.
+      var GENERIC = /^(voice message|a message|audio message|new message|untitled|recording)$/i;
+      function realTitle(t) {
+        var s = typeof t === 'string' ? t.trim() : '';
+        return s && !GENERIC.test(s) ? s : '';
+      }
+      function firstName(s) {
+        s = typeof s === 'string' ? s.trim() : '';
+        return s.split(/\s+/)[0] || '';
+      }
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        sec = Math.floor(sec);
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      // Waveform: a fixed, calm pattern (not the real audio), filled as it plays.
+      var HEIGHTS = [22,40,64,48,82,100,70,36,54,88,76,44,30,60,92,68,40,26,50,74,46,32,58,84,62,38,24,46,66,42,28,52,36,20,34];
+      var bars = HEIGHTS.map(function (h) {
+        var b = document.createElement('i');
+        b.style.height = h + '%';
+        wave.appendChild(b);
+        return b;
+      });
+      function paint() {
+        var d = audio.duration;
+        var p = d && isFinite(d) ? audio.currentTime / d : 0;
+        var lit = Math.round(p * bars.length);
+        bars.forEach(function (b, i) { b.classList.toggle('on', i < lit); });
+        nowEl.textContent = fmt(audio.currentTime);
+        if (d && isFinite(d)) durEl.textContent = fmt(d);
+        else if (tracks[current] && tracks[current].durationMs) durEl.textContent = fmt(tracks[current].durationMs / 1000);
+        wave.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+        playBtn.classList.toggle('is-playing', !audio.paused && !audio.ended);
+        playBtn.setAttribute('aria-label', !audio.paused && !audio.ended ? 'Pause' : 'Play');
+      }
+      function toggle() {
+        if (audio.paused || audio.ended) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+        else audio.pause();
+      }
+      function seekTo(clientX) {
+        var r = wave.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+        if (audio.duration && isFinite(audio.duration)) { audio.currentTime = p * audio.duration; paint(); }
+      }
+      playBtn.addEventListener('click', toggle);
+      wave.addEventListener('click', function (e) { seekTo(e.clientX); });
+      wave.addEventListener('keydown', function (e) {
+        if (!audio.duration || !isFinite(audio.duration)) return;
+        if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); paint(); e.preventDefault(); }
+        if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); paint(); e.preventDefault(); }
+      });
+      ['play', 'pause', 'timeupdate', 'loadedmetadata', 'durationchange'].forEach(function (ev) {
+        audio.addEventListener(ev, paint);
+      });
+      replayBtn.addEventListener('click', function () {
+        finished = false;
+        compact.hidden = true;
+        own.hidden = true;
+        if (ends.textContent) ends.hidden = false;
+        showTrack(0, true);
+      });
 
       function gone() {
         tracks = [];
-        if (own) own.hidden = true;
-        if (title) title.textContent = 'This link has ended.';
-        if (state) state.textContent = 'Ask the person who sent it for a new one.';
+        if (own) own.hidden = false; // a quiet way to StrongKin, nothing about the family
+        card.hidden = true;
+        compact.hidden = true;
+        ends.hidden = true;
+        nameEl.hidden = true;
+        if (trackEl) trackEl.hidden = true;
+        endedIcon.hidden = false;
+        title.textContent = 'This link has ended.';
+        state.textContent = 'Ask the person who sent it to share it again.';
+        state.hidden = false;
       }
-      // 32 hex = one message link; 64 hex = a page code.
-      if (!/^([0-9a-f]{32}|[0-9a-f]{64})$/.test(token)) { gone(); return; }
+
+      // Headlines. Never implies the recording was made for the person listening.
+      function setHeading(i) {
+        var t = tracks[i] || {};
+        if (isBook) {
+          // Printed-book page: the title is the book's name; several voices can be on one page.
+          title.textContent = 'Shared with you';
+          var book = realTitle(pageTitle);
+          nameEl.textContent = book;
+          nameEl.hidden = !book;
+          var who = firstName(t.from);
+          var sub = who ? 'From ' + who : '';
+          if (tracks.length > 1) sub = (sub ? sub + ' · ' : '') + (i + 1) + ' of ' + tracks.length;
+          if (compactSub) compactSub.textContent = sub;
+          if (trackEl) { trackEl.textContent = sub; trackEl.hidden = !sub || finished; }
+          return;
+        }
+        var from = firstName(t.from);
+        title.textContent = from ? from + ' shared this with you' : 'Shared with you';
+        var real = realTitle(pageTitle);
+        nameEl.textContent = real;
+        nameEl.hidden = !real;
+        if (compactSub) compactSub.textContent = '';
+        if (trackEl) trackEl.hidden = true;
+      }
+      var pageTitle = '';
 
       function showTrack(i, autoplay) {
         var t = tracks[i];
-        if (!t || !audio) return;
+        if (!t) return;
         current = i;
         audio.src = t.audioUrl;
-        audio.hidden = false;
-        if (from) {
-          var who = t.from ? 'From ' + t.from : '';
-          if (tracks.length > 1) who = (who ? who + ' · ' : '') + (i + 1) + ' of ' + tracks.length;
-          from.textContent = who;
-          from.hidden = !who;
-        }
+        card.hidden = false;
+        if (t.durationMs) durEl.textContent = fmt(t.durationMs / 1000);
+        setHeading(i);
+        paint();
         if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
       }
 
-      // The "start your own" card shows only after the message (every voice on a
-      // page) has played to the end. Never on an ended or invalid link.
-      if (audio) {
-        audio.addEventListener('ended', function () {
-          if (!tracks.length) return;
-          if (current + 1 < tracks.length) { showTrack(current + 1, true); return; }
-          if (own) own.hidden = false;
-        });
-      }
+      // The "start your own" card shows only after the recording (every voice on a
+      // book page) has played to the end. On an ended link it shows right away.
+      audio.addEventListener('ended', function () {
+        paint();
+        if (!tracks.length) return;
+        if (current + 1 < tracks.length) { showTrack(current + 1, true); return; }
+        finished = true;
+        card.hidden = true;
+        ends.hidden = true;
+        compact.hidden = false;
+        setHeading(current);
+        if (own) own.hidden = false;
+      });
+
+      // 32 hex = one message link; 64 hex = a page code from a printed book.
+      if (!/^([0-9a-f]{32}|[0-9a-f]{64})$/.test(token)) { gone(); return; }
+      isBook = token.length === 64;
 
       fetch(FN + '?t=' + encodeURIComponent(token), { method: 'GET', cache: 'no-store', referrerPolicy: 'no-referrer' })
         .then(function (res) {
@@ -104,22 +317,23 @@
         .then(function (data) {
           if (!data) return;
           if (!data.audioUrl) { gone(); return; }
-          if (title && data.title) title.textContent = data.title;
+          pageTitle = typeof data.title === 'string' ? data.title : '';
           tracks = (Array.isArray(data.tracks) && data.tracks.length ? data.tracks : [data])
             .filter(function (t) { return t && typeof t.audioUrl === 'string' && /^https:\/\//.test(t.audioUrl); });
           if (!tracks.length) { gone(); return; }
+          if (Array.isArray(data.tracks) && data.tracks.length) isBook = true;
+          state.hidden = true;
           showTrack(0, false);
-          if (state) state.hidden = true;
-          if (ends && data.linkExpiresAt) {
+          if (data.linkExpiresAt) {
             var d = new Date(data.linkExpiresAt);
             if (!isNaN(d.getTime())) {
-              ends.textContent = 'This link ends ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '.';
+              ends.textContent = 'Available until ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '.';
               ends.hidden = false;
             }
           }
         })
         .catch(function () {
-          if (state) state.textContent = 'Couldn’t load the message. Try again in a moment.';
+          state.textContent = 'Couldn’t load the recording. Try again in a moment.';
         });
     })();
   </script>
