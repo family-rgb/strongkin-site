@@ -31,7 +31,7 @@ SECTION_FILE = SITE / "tools/voice-sample/section.html"
 M_HEAD = ("<!--vs:head-->", "<!--/vs:head-->")
 M_SEC = ("<!--vs:section-->", "<!--/vs:section-->")
 M_JS = ("<!--vs:script-->", "<!--/vs:script-->")
-LEAD = re.compile(r'(<p class="lead">[^<]*</p>)(<div class="signup-card">)')
+LEAD = re.compile(r'(<p class="lead">[^<]*</p>)(<div class="signup-card(?: hero-signup)?">)')
 
 PLAY = '<svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.52.86l11.6-7.2a1 1 0 0 0 0-1.72L8.52 3.94A1 1 0 0 0 7 4.8z"/></svg>'
 PAUSE = '<svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>'
@@ -109,7 +109,12 @@ def main():
         if len(LEAD.findall(base)) != 1 or base.count("</head>") != 1 or base.count("</body>") != 1:
             die("index.html no longer has the expected hero structure; update this script")
         out = LEAD.sub(lambda m: m.group(1) + build_section() + m.group(2), base)
-        out = out.replace("</head>", M_HEAD[0] + '<link rel="stylesheet" href="assets/voice-sample.css">' + M_HEAD[1] + "</head>")
+        head = M_HEAD[0] + '<link rel="stylesheet" href="assets/voice-sample.css">' + M_HEAD[1]
+        home = '<link rel="stylesheet" href="assets/home-hero.css">'
+        if home in out:
+            out = out.replace(home, head + home, 1)
+        else:
+            out = out.replace("</head>", head + "</head>")
         out = out.replace("</body>", M_JS[0] + '<script src="assets/voice-sample.js" defer></script>' + M_JS[1] + "</body>")
         INDEX.write_text(out, encoding="utf-8")
         print("voice sample enabled in index.html")
