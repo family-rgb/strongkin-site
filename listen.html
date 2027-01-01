@@ -6,7 +6,8 @@
   <title>StrongKin — A recording shared with you</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#FFF8F0">
+  <meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1510" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="StrongKin">
   <meta property="og:title" content="A recording shared with you · StrongKin">
@@ -23,25 +24,26 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="preload" href="assets/fonts/PlayfairDisplay_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <!-- Listen link (growth item 7) and printed-book page codes (print item 4).
+  <!-- Listen link (growth item 7), invite listen/join links, and printed-book page codes.
        The preview tags and image are the same for every link on purpose: no name,
        title or photo, so a private link never unfurls the family's details.
        No og:url or canonical: the token stays in the URL query and is sent only
        to the share function. -->
   <style>
-    .listen-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+    .listen-page{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:#FFF8F0;color:#221A13}
     .listen-page .listen-top{padding:18px 22px 0}
-    .listen-page .listen-top .brand{display:inline-flex;align-items:center;gap:9px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+    .listen-page .listen-top .brand{display:inline-flex;align-items:center;gap:9px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.25rem;color:inherit;text-decoration:none}
     .listen-page .listen-top .brand img{width:30px;height:30px;border-radius:8px}
-    .listen-page .listen-main{flex:1;width:100%;max-width:440px;margin:0 auto;padding:30px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
-    .listen-page .eyebrow{margin:0}
-    .listen-page h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:2.15rem;line-height:1.14;letter-spacing:-.015em;margin:.55rem 0 .35rem;color:#221A13;overflow-wrap:anywhere;text-wrap:balance}
-    .listen-page .listen-title{margin:.1rem 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.35;color:#6B4E32;overflow-wrap:anywhere}
+    .listen-page .listen-main{flex:1;width:100%;max-width:440px;margin:0 auto;padding:28px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
+    .listen-page .listen-eyebrow{margin:0 0 2px;font:700 .72rem/1.2 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9A7240}
+    .listen-page .listen-eyebrow[hidden]{display:none}
+    .listen-page h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:2.15rem;line-height:1.14;letter-spacing:-.015em;margin:.45rem 0 .35rem;color:#221A13;overflow-wrap:anywhere;text-wrap:balance}
+    .listen-page .listen-title{margin:.1rem 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:1.18rem;line-height:1.35;color:#6B4E32;overflow-wrap:anywhere}
     .listen-page .listen-title[hidden],.listen-page .listen-track[hidden]{display:none}
     .listen-page .listen-track{margin:.35rem 0 0;font:500 .9rem "DM Sans",sans-serif;color:#7C6A58}
 
-    .listen-page .lp-player{width:100%;margin:26px 0 0;padding:28px 22px 20px;border-radius:26px;background:linear-gradient(180deg,#fff 0%,#FBF5EC 100%);border:1px solid #E8DCCB;box-shadow:0 10px 28px rgba(48,34,18,.08),0 1px 2px rgba(48,34,18,.05)}
-    .listen-page .lp-player[hidden],.listen-page .lp-compact[hidden],.listen-page .lp-ended-ic[hidden],.listen-page .listen-own[hidden]{display:none}
+    .listen-page .lp-player{width:100%;margin:24px 0 0;padding:28px 22px 20px;border-radius:26px;background:linear-gradient(180deg,#fff 0%,#FBF5EC 100%);border:1px solid #E8DCCB;box-shadow:0 10px 28px rgba(48,34,18,.08),0 1px 2px rgba(48,34,18,.05)}
+    .listen-page .lp-player[hidden],.listen-page .lp-compact[hidden],.listen-page .lp-ended-ic[hidden],.listen-page .listen-own[hidden],.listen-page .lp-invite-cta[hidden],.listen-page .lp-join-card[hidden]{display:none}
     .lp-play{width:92px;height:92px;border-radius:50%;margin:0 auto;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
       background:radial-gradient(circle at 35% 28%,#C79A60 0%,#A87B43 42%,#7D582A 100%);
       box-shadow:inset 0 2px 2px rgba(255,248,232,.55),inset 0 -4px 6px rgba(48,30,10,.38),0 10px 22px rgba(92,62,26,.32),0 2px 4px rgba(48,30,10,.2);
@@ -59,8 +61,30 @@
     .lp-times{display:flex;justify-content:space-between;font:500 .8rem "DM Sans",sans-serif;color:#8A7866;margin:6px 4px 0}
     .listen-page .listen-ends{margin:14px 0 0;font:500 .85rem "DM Sans",sans-serif;color:#7C6A58}
     .listen-page .listen-ends[hidden]{display:none}
-    .listen-page .listen-state{margin:0;font:500 1rem/1.45 "DM Sans",sans-serif;color:#6B4E32}
+    .listen-page .listen-state{margin:14px 0 0;font:500 1rem/1.45 "DM Sans",sans-serif;color:#6B4E32}
     .listen-page .listen-state[hidden]{display:none}
+
+    .listen-page .lp-join-card{width:100%;margin:22px 0 0;padding:24px 20px;border-radius:26px;background:linear-gradient(180deg,#fff 0%,#FBF5EC 100%);border:1px solid #E8DCCB;box-shadow:0 10px 28px rgba(48,34,18,.08)}
+    .listen-page .lp-join-card p{margin:0;font:500 .95rem/1.45 "DM Sans",sans-serif;color:#6B4E32}
+    .listen-page .lp-join-card .lp-join-exp{margin-top:8px;font-size:.84rem;color:#8A7866}
+
+    .listen-page .lp-invite-cta{width:100%;margin:18px 0 0}
+    .lp-reply-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:999px;text-decoration:none;font:700 1.05rem "DM Sans",sans-serif;color:#FFFBF4;
+      background:linear-gradient(180deg,#C59A5E 0%,#9E743D 52%,#7D582A 100%);border:1px solid rgba(255,244,224,.38);
+      box-shadow:inset 0 1.5px 0 rgba(255,248,232,.52),inset 0 -2px 3px rgba(48,30,10,.38),0 8px 20px rgba(92,62,26,.34),0 2px 4px rgba(48,30,10,.22);
+      transition:transform .12s ease}
+    .lp-reply-btn:active{transform:scale(.98)}
+    .lp-reply-btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+    .lp-invite-note{margin:10px 0 0;font:500 .84rem/1.4 "DM Sans",sans-serif;color:#7C6A58}
+    .lp-invite-note[hidden]{display:none}
+    .lp-badges{display:flex;gap:10px;margin:14px 0 0}
+    .lp-badge{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;text-decoration:none;color:#FFF9F0;
+      background:linear-gradient(180deg,#3A3027 0%,#241D17 60%,#19130E 100%);border:1px solid rgba(255,244,228,.16);
+      box-shadow:inset 0 1px 0 rgba(255,246,230,.22),inset 0 -1.5px 2px rgba(0,0,0,.45),0 6px 14px rgba(28,20,12,.22);text-align:left}
+    .lp-badge svg{width:18px;height:18px;fill:#FFF9F0;flex:none}
+    .lp-badge-copy{display:flex;flex-direction:column;line-height:1.12}
+    .lp-badge-copy small{font:500 .64rem "DM Sans",sans-serif;opacity:.82}
+    .lp-badge-copy strong{font:700 .88rem "DM Sans",sans-serif}
 
     .listen-page .lp-compact{width:100%;margin:22px 0 0;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;background:#FFFDF9;border:1px solid #E8DCCB;text-align:left}
     .lp-compact .lp-play{width:46px;height:46px;flex:none;margin:0;box-shadow:inset 0 1px 1px rgba(255,248,232,.55),inset 0 -2px 3px rgba(48,30,10,.38),0 4px 10px rgba(92,62,26,.28)}
@@ -85,7 +109,30 @@
       box-shadow:inset 0 1px 0 rgba(255,246,230,.22),inset 0 -1.5px 2px rgba(0,0,0,.45),0 6px 14px rgba(28,20,12,.28)}
     .listen-page .listen-foot{margin-top:auto;padding:22px 22px 26px;text-align:center;font:400 .82rem "DM Sans",sans-serif;color:#8A7866;background:transparent}
     .listen-page .listen-foot a{color:#8A7866}
-    @media (prefers-reduced-motion:reduce){.lp-play,.lp-wave i{transition:none}}
+
+    @media (prefers-color-scheme:dark){
+      .listen-page{background:#1C1510;color:#F6EFE6}
+      .listen-page .listen-eyebrow{color:#C89E64}
+      .listen-page h1{color:#F6EFE6}
+      .listen-page .listen-title{color:#D4BC9C}
+      .listen-page .listen-track,.listen-page .listen-ends,.listen-page .lp-times,.listen-page .lp-invite-note,.listen-page .listen-foot,.listen-page .listen-foot a{color:#A89682}
+      .listen-page .listen-state{color:#D4BC9C}
+      .listen-page .lp-player,.listen-page .lp-join-card{background:linear-gradient(180deg,#2A2018 0%,#221A13 100%);border-color:#3D3025;box-shadow:0 12px 30px rgba(0,0,0,.38)}
+      .listen-page .lp-join-card p{color:#E6D8C6}
+      .listen-page .lp-join-card .lp-join-exp{color:#A89682}
+      .lp-wave i{background:#4A3B2D}
+      .lp-wave i.on{background:#C89E64}
+      .listen-page .lp-compact{background:#281F17;border-color:#3D3025}
+      .lp-compact-lbl{color:#F6EFE6}
+      .lp-compact-lbl small{color:#A89682}
+      .listen-page .lp-ended-ic{background:#2D231A}
+      .listen-page .lp-ended-ic svg{stroke:#C89E64}
+      .listen-page .listen-own{background:linear-gradient(180deg,#2A2018 0%,#221A13 100%);border-color:#3D3025;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+      .listen-page .listen-own h2{color:#F6EFE6}
+      .listen-page .listen-own p{color:#C8B8A6}
+      .lp-badge{background:linear-gradient(180deg,#2B221B 0%,#1A140F 100%);border-color:rgba(255,244,228,.14)}
+    }
+    @media (prefers-reduced-motion:reduce){.lp-play,.lp-wave i,.lp-reply-btn{transition:none}}
   </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3fa77cd8d7534c30a435630f01e9364f"}'></script>
 </head>
@@ -94,6 +141,7 @@
   <header class="listen-top"><a class="brand" href="index.html"><img src="assets/img/icon-180.png" alt="" width="30" height="30">StrongKin</a></header>
 
   <main id="main" class="listen-main">
+    <p class="listen-eyebrow" id="listenEyebrow" hidden>A VOICE MESSAGE</p>
     <h1 id="listenTitle">A recording shared with you</h1>
     <p class="listen-title" id="listenName" hidden></p>
     <p class="listen-track" id="listenTrack" hidden></p>
@@ -112,14 +160,37 @@
       <div class="lp-wave" id="listenWave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
       <div class="lp-times"><span id="listenNow">0:00</span><span id="listenDur">0:00</span></div>
       <p class="listen-ends" id="listenEnds" hidden></p>
-      <audio id="listenAudio" preload="metadata" hidden></audio>
+      <audio id="listenAudio" preload="metadata" controlsList="nodownload" hidden></audio>
+    </div>
+
+    <div class="lp-join-card" id="listenJoinCard" hidden>
+      <p id="listenJoinBody">Open StrongKin to join the family — no code to type.</p>
+      <p class="lp-join-exp" id="listenJoinExp" hidden></p>
+    </div>
+
+    <div class="lp-invite-cta" id="listenInviteCta" hidden>
+      <a class="lp-reply-btn" id="listenReplyBtn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.1A5 5 0 0 0 17 11Z"/></svg>
+        <span id="listenReplyLabel">Reply with your voice</span>
+      </a>
+      <p class="lp-invite-note" id="listenInviteNote" hidden></p>
+      <div class="lp-badges" aria-label="App store availability">
+        <a class="lp-badge" id="inviteAppStoreBadge" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/></svg>
+          <span class="lp-badge-copy"><small>Coming soon to the</small><strong>App Store</strong></span>
+        </a>
+        <a class="lp-badge" id="invitePlayBadge" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/></svg>
+          <span class="lp-badge-copy"><small>Coming soon to</small><strong>Google Play</strong></span>
+        </a>
+      </div>
     </div>
 
     <div class="lp-compact" id="listenCompact" hidden>
       <button type="button" class="lp-play" id="listenReplay" aria-label="Listen again">
         <svg viewBox="0 0 24 24" style="fill:none;stroke:#FFFBF4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
       </button>
-      <div class="lp-compact-lbl">Listen again</div>
+      <div class="lp-compact-lbl">Listen again<small id="listenCompactSub"></small></div>
     </div>
 
     <section class="listen-own" id="listenOwn" aria-labelledby="listenOwnTitle" hidden>
@@ -144,6 +215,7 @@
       var FN = 'https://kfldepdiedsbhuvicsjv.supabase.co/functions/v1/share';
       var token = (new URLSearchParams(window.location.search).get('t') || '').trim().toLowerCase();
       var $ = function (id) { return document.getElementById(id); };
+      var eyebrow = $('listenEyebrow');
       var state = $('listenState');
       var audio = $('listenAudio');
       var ends = $('listenEnds');
@@ -151,6 +223,13 @@
       var nameEl = $('listenName');
       var own = $('listenOwn');
       var card = $('listenCard');
+      var joinCard = $('listenJoinCard');
+      var joinBody = $('listenJoinBody');
+      var joinExp = $('listenJoinExp');
+      var inviteCta = $('listenInviteCta');
+      var replyBtn = $('listenReplyBtn');
+      var replyLabel = $('listenReplyLabel');
+      var inviteNote = $('listenInviteNote');
       var playBtn = $('listenPlay');
       var wave = $('listenWave');
       var nowEl = $('listenNow');
@@ -164,6 +243,8 @@
       var current = 0;
       var finished = false;
       var isBook = false;
+      var isInvite = false;
+      var inviteFrom = '';
 
       // Launch switch for the store buttons (see the note in the markup).
       if (own && own.getAttribute('data-store-links') === 'on') {
@@ -189,6 +270,12 @@
         sec = Math.floor(sec);
         var m = Math.floor(sec / 60), s = sec % 60;
         return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+      function fmtDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
       }
 
       // Waveform: a fixed, calm pattern (not the real audio), filled as it plays.
@@ -233,28 +320,62 @@
       replayBtn.addEventListener('click', function () {
         finished = false;
         compact.hidden = true;
-        own.hidden = true;
+        if (!isInvite) own.hidden = true;
         if (ends.textContent) ends.hidden = false;
         showTrack(0, true);
       });
 
+      function wireInviteAction(hasAudio) {
+        var deepLink = 'strongkin://join-household?inviteToken=' + encodeURIComponent(token)
+          + (inviteFrom ? '&from=' + encodeURIComponent(inviteFrom) : '');
+        replyBtn.setAttribute('href', deepLink);
+        replyLabel.textContent = hasAudio
+          ? 'Reply with your voice'
+          : (inviteFrom ? 'Join ' + inviteFrom + '’s family' : 'Join the family');
+        inviteCta.hidden = false;
+
+        replyBtn.addEventListener('click', function () {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText('strongkin-invite:' + token).catch(function () {});
+            }
+          } catch (_) {}
+          if (inviteNote) {
+            inviteNote.textContent = 'Invite saved — open StrongKin and tap Paste invite if it doesn’t open automatically.';
+            inviteNote.hidden = false;
+          }
+        });
+      }
+
       function gone() {
         tracks = [];
+        if (eyebrow) { eyebrow.textContent = 'A VOICE MESSAGE'; eyebrow.hidden = false; }
         if (own) own.hidden = false; // a quiet way to StrongKin, nothing about the family
         card.hidden = true;
+        joinCard.hidden = true;
+        inviteCta.hidden = true;
         compact.hidden = true;
         ends.hidden = true;
         nameEl.hidden = true;
         if (trackEl) trackEl.hidden = true;
         endedIcon.hidden = false;
         title.textContent = 'This link has ended.';
-        state.textContent = 'Ask the person who sent it to share it again.';
+        state.textContent = 'Ask the person who sent it to send it again.';
         state.hidden = false;
       }
 
-      // Headlines. Never implies the recording was made for the person listening.
+      // Headlines. Never implies the recording was made for the person listening unless kind === 'invite'.
       function setHeading(i) {
         var t = tracks[i] || {};
+        if (isInvite) {
+          if (eyebrow) { eyebrow.textContent = 'AN INVITATION'; eyebrow.hidden = false; }
+          title.textContent = inviteFrom ? inviteFrom + ' invited you' : 'You’re invited';
+          nameEl.textContent = tracks.length ? 'A voice message is waiting for you.' : 'Join the family on StrongKin.';
+          nameEl.hidden = false;
+          if (compactSub) compactSub.textContent = '';
+          if (trackEl) trackEl.hidden = true;
+          return;
+        }
         if (isBook) {
           // Printed-book page: the title is the book's name; several voices can be on one page.
           title.textContent = 'Shared with you';
@@ -291,12 +412,13 @@
       }
 
       // The "start your own" card shows only after the recording (every voice on a
-      // book page) has played to the end. On an ended link it shows right away.
+      // book page) has played to the end. On an invite link, the Reply CTA stays visible.
       audio.addEventListener('ended', function () {
         paint();
         if (!tracks.length) return;
         if (current + 1 < tracks.length) { showTrack(current + 1, true); return; }
         finished = true;
+        if (isInvite) return;
         card.hidden = true;
         ends.hidden = true;
         compact.hidden = false;
@@ -304,18 +426,56 @@
         if (own) own.hidden = false;
       });
 
-      // 32 hex = one message link; 64 hex = a page code from a printed book.
+      // 32 hex = one message or invite link; 64 hex = a page code from a printed book.
       if (!/^([0-9a-f]{32}|[0-9a-f]{64})$/.test(token)) { gone(); return; }
       isBook = token.length === 64;
 
       fetch(FN + '?t=' + encodeURIComponent(token), { method: 'GET', cache: 'no-store', referrerPolicy: 'no-referrer' })
         .then(function (res) {
           if (res.status === 404) { gone(); return null; }
+          if (res.status === 429) {
+            state.textContent = 'Too many tries right now. Wait a few minutes and try again.';
+            return null;
+          }
           if (!res.ok) throw new Error('unavailable');
           return res.json();
         })
         .then(function (data) {
           if (!data) return;
+          if (data.kind === 'invite') {
+            isInvite = true;
+            inviteFrom = firstName(data.from);
+            state.hidden = true;
+            var expDay = fmtDate(data.listenExpiresAt || data.linkExpiresAt);
+            if (typeof data.audioUrl === 'string' && /^https:\/\//.test(data.audioUrl)) {
+              tracks = [data];
+              showTrack(0, false);
+              if (expDay) {
+                ends.textContent = 'You can listen until ' + expDay + '.';
+                ends.hidden = false;
+              }
+              wireInviteAction(true);
+            } else if (data.canJoin) {
+              // Join-only invite (no waiting voice message).
+              tracks = [];
+              setHeading(0);
+              if (joinBody) {
+                joinBody.textContent = inviteFrom
+                  ? 'Open StrongKin to join ' + inviteFrom + '’s family — no code to type.'
+                  : 'Open StrongKin to join the family — no code to type.';
+              }
+              if (joinExp && expDay) {
+                joinExp.textContent = 'Invite valid until ' + expDay + '.';
+                joinExp.hidden = false;
+              }
+              joinCard.hidden = false;
+              wireInviteAction(false);
+            } else {
+              gone();
+            }
+            return;
+          }
+
           if (!data.audioUrl) { gone(); return; }
           pageTitle = typeof data.title === 'string' ? data.title : '';
           tracks = (Array.isArray(data.tracks) && data.tracks.length ? data.tracks : [data])
@@ -324,12 +484,10 @@
           if (Array.isArray(data.tracks) && data.tracks.length) isBook = true;
           state.hidden = true;
           showTrack(0, false);
-          if (data.linkExpiresAt) {
-            var d = new Date(data.linkExpiresAt);
-            if (!isNaN(d.getTime())) {
-              ends.textContent = 'Available until ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '.';
-              ends.hidden = false;
-            }
+          var shareExp = fmtDate(data.linkExpiresAt);
+          if (shareExp) {
+            ends.textContent = 'Available until ' + shareExp + '.';
+            ends.hidden = false;
           }
         })
         .catch(function () {

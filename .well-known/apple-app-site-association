@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "GLZVU2VJFT.com.strongkin.app"
+        ],
+        "components": [
+          {
+            "/": "/listen",
+            "?": {
+              "t": "?*"
+            }
+          },
+          {
+            "/": "/listen/*"
+          }
+        ]
+      }
+    ]
+  }
+}
